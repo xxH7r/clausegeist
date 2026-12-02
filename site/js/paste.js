@@ -88,7 +88,7 @@
   Promise.race([Promise.all(FONTS.map(f => document.fonts.load(f))), new Promise(r => setTimeout(r, 3500))]).catch(() => {}).then(() => {
     $('#mast').prepend(word('CLAUSEGEIST', 60, C.yellow, C.red, 6));
     $('#ghost').innerHTML = `<svg viewBox="0 0 400 520" aria-hidden="true">${Fogged.ghost({ id: 'pg', k: 1.25, p: 1 })}</svg>`;
-    const lay = () => { frame(); plate(form, { fill: C.paper, seed: 3, drop: 'rgba(20,8,44,.55)', dropOff: [10, 12], lw: 3.5, step: 40 }); plate($('.go'), { fill: C.ink, seed: 7, drop: C.purple, dropOff: [5, 6], lw: 3.4 }); balloon(); };
+    const lay = () => { frame(); plate(form, { fill: C.paper, seed: 3, drop: 'rgba(20,8,44,.55)', dropOff: [10, 12], lw: 3.5, step: 40 }); plate($('.go'), { fill: C.ink, seed: 7, drop: C.purple, dropOff: [5, 6], lw: 3.4 }); plate($('#back'), { fill: C.ink, lw: 3, drop: C.purple, dropOff: [4, 4], seed: 13 }); balloon(); };
     lay(); addEventListener('resize', lay);
     document.body.classList.add('in');
   });

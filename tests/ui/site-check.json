@@ -1,0 +1,12 @@
+[{"size":[1440,900]},{"wait":4000,"shot":"home-1440"},
+ {"size":[1100,760]},{"wait":900,"shot":"home-1100"},
+ {"size":[900,700]},{"wait":900,"shot":"home-900"},
+ {"size":[390,844]},{"wait":900,"shot":"home-390"},
+ {"size":[1280,800]},{"wait":500},
+ {"eval":"location.href='/paste.html'; 'p'"},{"wait":2500,"shot":"paste-1280"},
+ {"size":[900,700]},{"wait":700,"shot":"paste-900"},
+ {"size":[390,844]},{"wait":700,"shot":"paste-390"},
+ {"size":[1280,800]},{"wait":500},
+ {"eval":"fetch('/tests-fixture-not-here').then(r=>r.status)"},
+ {"clickSel":"#example"},{"wait":300},{"clickSel":"#go"},{"wait":12000,"shot":"mine-1280"},
+ {"eval":"JSON.stringify({phase: LIT.state().phase, cur: LIT.state().cur, ghosts: HC.total, found: document.getElementById('found').textContent})"}]
