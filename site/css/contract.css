@@ -14,11 +14,19 @@ svg.plate, svg.word { position: absolute; overflow: visible; pointer-events: non
 
 /* ---------- header ---------- */
 #hdr { position: absolute; left: 0; right: 0; top: 0; height: 100px; z-index: 20; }
-#hdr .count { position: absolute; left: 34px; top: 18px; }
+#hdr .count { position: absolute; left: 172px; top: 36px; }
+#back { position: absolute; left: 32px; top: 24px; width: 122px; height: 52px; z-index: 1; color: var(--yellow); text-decoration: none; transition: transform .12s; }
+#back svg.plate { left: 0; top: 0; }
+#back .lbl { position: relative; display: flex; align-items: center; justify-content: center; gap: 8px; height: 100%; font: 400 23px/1 var(--display); letter-spacing: .06em; padding-top: 2px; }
+#back:hover { transform: translate(-1px, -2px) rotate(1.5deg); }
+#back:active { transform: translate(2px, 2px); }
 #hdr .found { font: 400 25px/1 var(--display); letter-spacing: .035em; white-space: nowrap; }
 #hdr .found b { font-weight: 400; color: var(--red); }
 #hdr .found i { font-style: normal; margin: 0 3px; }
+/* narrower windows: the counter wraps to two lines so it never runs under the logo */
+@media (max-width: 1240px) { #hdr .count { top: 26px; } #hdr .found { white-space: normal; width: 150px; line-height: 1.1; font-size: 22px; } }
 #hdr .row { display: flex; align-items: center; gap: 12px; margin-top: 7px; }
+#hdr .row { display: none; } /* the row of small ghost icons was hard to read; the counter says it in words */
 #hdr .icons { display: flex; gap: 3px; }
 #hdr .icons button { width: 22px; height: 24px; display: block; transition: transform .15s; }
 #hdr .icons button:hover, #hdr .icons button.on { transform: translateY(-3px) rotate(-6deg); }
@@ -159,10 +167,15 @@ svg.plate, svg.word { position: absolute; overflow: visible; pointer-events: non
 .exo:hover:not(:disabled) { transform: translate(-1px, -1px) rotate(-.6deg); box-shadow: 5px 6px 0 var(--purple); }
 .exo.holding { transform: translate(2px, 3px) scale(.985); box-shadow: 1px 2px 0 var(--purple); animation: shiver .09s linear infinite; }
 @keyframes shiver { 0% { translate: 0 0; } 25% { translate: 1px -1px; } 50% { translate: -1px 1px; } 75% { translate: 1px 1px; } }
-.exo.done, .exo:disabled { background: #e4efc6; color: #3d6b12; box-shadow: none; cursor: default; border-color: #3d6b12; }
-.exo.done .ring { display: none; }
+.exo.go { background: var(--acid); color: var(--ink); box-shadow: 4px 5px 0 var(--ink); }
+.exo.go .ring { display: none; }
+.exo.hint { background: #2a1a46; }
+.fix .nav button { border: 2px solid currentColor; border-radius: 3px 5px 4px 6px; padding: 7px 10px 5px !important; font-size: calc(16px * var(--k)) !important; }
+#intro .act .copy.big { height: calc(46px * var(--k)); padding: 3px 22px 0; font-size: calc(23px * var(--k)); background: var(--ink); color: var(--acid); box-shadow: 4px 5px 0 var(--purple); }
+#intro .act .copy.big.rp { background: var(--acid); color: var(--ink); box-shadow: 4px 5px 0 var(--ink); }
+#report .b.home { background: var(--cream); }
 .fix .foot .hint { font: 700 12px/1 var(--letter); letter-spacing: .05em; opacity: .7; }
-#intro .act { margin-top: calc(10px * var(--k)); display: flex; gap: 10px; }
+#intro .act { margin-top: calc(10px * var(--k)); display: flex; align-items: center; gap: 10px; }
 #intro .act:empty { display: none; }
 #intro .act .copy { display: inline-flex; align-items: center; color: var(--ink); text-decoration: none; }
 
@@ -209,12 +222,15 @@ svg.plate, svg.word { position: absolute; overflow: visible; pointer-events: non
 #report .nla { margin: 16px 0 0; text-align: center; font: 400 13px/1.4 var(--letter); }
 #report .nla b { letter-spacing: .1em; }
 
-/* ---------- phones (body.m, set by contract.js below 760px wide): the contract fills the screen, the card is a bottom sheet ---------- */
+/* ---------- phones and narrow windows (body.m, set by contract.js below 1000px wide): the contract fills the screen, the card is a bottom sheet ---------- */
 body.m #hdr { height: 100px; }
 body.m #hdr .mast { top: 0; width: 100%; transform: translateX(-50%) scale(.74); transform-origin: 50% 0; }
 body.m #hdr .mast .sub { display: none; }
 body.m #hdr .count { left: 12px; top: 66px; }
-body.m #hdr .found { font-size: 18px; }
+body.m #hdr .found { font-size: 18px; white-space: nowrap; width: auto; }
+body.m #back { left: 8px; top: 8px; width: 44px; height: 38px; }
+body.m #back .w { display: none; }
+body.m #hdr .mast { transform: translateX(-50%) scale(.68); }
 body.m #hdr .row { display: none; }
 body.m #rep { right: 10px; top: 60px; width: 96px; height: 32px; }
 body.m #rep .lbl { font-size: 18px; }
@@ -233,6 +249,7 @@ body.m #col { position: fixed; left: 0; right: 0; bottom: 0; top: auto; width: a
   pointer-events: auto; background: #1d0f38; border-top: 4px solid var(--ink); box-shadow: 0 -10px 30px rgba(8, 2, 20, .5);
   padding: 0 12px env(safe-area-inset-bottom, 0); -webkit-overflow-scrolling: touch; }
 body.m #col::before { content: ''; display: block; width: 54px; height: 5px; margin: 8px auto 0; border-radius: 3px; background: rgba(251, 243, 220, .35); }
+@media (min-width: 760px) { body.m #col { max-width: 680px; margin: 0 auto; border: 4px solid var(--ink); border-bottom: 0; border-radius: 12px 12px 0 0; } }
 body.m #col .in { padding: 10px 0 14px; }
 body.m .cap { width: calc(100% - 46px); }
 body.m #intro .cap { width: 100%; }

@@ -53,15 +53,19 @@ exchanges it for a federated token, which impersonates a dedicated service accou
 Nothing secret is stored in Vercel.
 
 ## Contract page states
-`phase`: scan (sweep repeats while the result is pending) -> ready (portraits pop in as the last sweep passes them) or error.
-Exorcise: pointer down on the button starts a 0.8 s ring; pointer up, cancel or leaving cancels it; Space/Enter held does the
-same for keyboards. On release: the portrait switches to its freed drawing, "BEGONE!" pops, and after 1.15 s the next
-unexorcised ghost opens, or the report if none are left.
+`phase`: scan (sweep repeats while the result is pending; the precomputed sample skips straight to the last sweep) -> ready
+(portraits pop in as the last sweep passes them, then the strongest ghost opens) or error.
+Exorcise: pointer down on the button starts a 0.8 s ring; pointer up, cancel or leaving cancels it (a release before 0.8 s
+shakes the button and shows "KEEP HOLDING…"); Space/Enter held does the same for keyboards. On release: the portrait switches
+to its freed drawing, "BEGONE!" pops, and the button becomes "NEXT GHOST" (`data-mode` hold -> next). Nothing moves on by
+itself, except that after the last ghost the report opens. With no card open, the intro offers NEXT GHOST, or SEE THE REPORT
+and HOME once all are exorcised.
 
-## Phones
-Below 760 px: `body.m`; portraits drawn at 0.6 scale (placement maths uses the same factor); the right column becomes a
-bottom sheet moved into <body> so the panel's clip-path cannot cut it; the hold button is moved under the balloon; the page
-leaves room below the last clause equal to the sheet's height.
+## Phones and narrow windows
+Below 1000 px: `body.m`; portraits drawn at 0.6 scale (placement maths uses the same factor); the right column becomes a
+bottom sheet moved into <body> so the panel's clip-path cannot cut it (at most 680 px wide, centred); the hold button is
+moved under the balloon; the page leaves room below the last clause equal to the sheet's height; pulling the sheet down
+more than 90 px from its top closes it. From 1000 px up, the paper and card column shrink to fit (the paper first).
 
 ## Testing
 - Property-based (fast-check): exact quotes are found; punctuation/whitespace noise still finds the same span; one changed

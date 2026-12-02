@@ -1,0 +1,10 @@
+[{"size":[390,844]},{"touch":true},{"wait":300},{"eval":"sessionStorage.clear(); location.reload(); 'r'"},{"wait":5000,"shot":"auto-open"},
+ {"eval":"JSON.stringify({cur: LIT.state().cur, mobile: LIT.state().mobile, col: (b=>[b.top,b.height].map(Math.round))(document.getElementById('col').getBoundingClientRect())})"},
+ {"holdSel":".exo","ms":1200},{"wait":400,"shot":"after-hold"},
+ {"eval":"JSON.stringify([document.querySelector('.exo .t').textContent, HC.caught.list()])"},
+ {"wait":1200},{"clickSel":".exo"},{"wait":1000,"shot":"next"},
+ {"eval":"JSON.stringify([LIT.state().cur, Math.round(document.getElementById('col').getBoundingClientRect().top)])"},
+ {"eval":"window._ct = Math.round(document.getElementById('col').getBoundingClientRect().top); _ct"},
+ {"swipe":[[300,520],[300,760]],"ms":300},{"wait":700,"shot":"after-swipe"},
+ {"eval":"JSON.stringify([LIT.state().cur, document.getElementById('col').style.transform])"},
+ {"zoom":[0,0,390,110],"scale":2,"shot":"header"}]

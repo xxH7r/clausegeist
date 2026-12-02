@@ -1,0 +1,7 @@
+[{"size":[1240,800]},{"wait":300},{"eval":"sessionStorage.clear(); location.reload(); 'r'"},{"wait":4500,"shot":"1240"},
+ {"size":[1100,760]},{"wait":900,"shot":"1100"},
+ {"size":[1000,700]},{"wait":900,"shot":"1000"},
+ {"key":"Escape"},{"wait":700,"shot":"1000-intro"},
+ {"size":[900,700]},{"wait":900,"shot":"900"},
+ {"eval":"LIT.open('3'); 'o'"},{"wait":900,"shot":"900-card"},
+ {"size":[1440,900]},{"wait":900,"shot":"1440"}]

@@ -77,6 +77,21 @@ try {
         for (const type of s.clickSel ? ['mouseMoved', 'mousePressed', 'mouseReleased'] : ['mouseMoved']) await mouse(type, mx, my, { button: 'left', clickCount: 1 });
       }
     }
+    if (s.holdSel) { // press and hold at the centre of an element, then release
+      const r = await send('Runtime.evaluate', { expression: `(() => { const e = document.querySelector(${JSON.stringify(s.holdSel)}); if (!e) return null; const b = e.getBoundingClientRect(); return [b.left + b.width / 2, b.top + b.height / 2]; })()`, returnByValue: true });
+      const p = r.result?.value; if (!p) { problems.push('NOT FOUND ' + s.holdSel); } else {
+        [mx, my] = p; console.log('hold ' + s.holdSel + ' at ' + p.map(Math.round) + ' for ' + (s.ms || 1200) + 'ms');
+        await mouse('mouseMoved', mx, my); await sleep(60); await mouse('mousePressed', mx, my, { button: 'left', clickCount: 1 });
+        await sleep(s.ms || 1200); await mouse('mouseReleased', mx, my, { button: 'left', clickCount: 1 });
+      }
+    }
+    if (s.touch) await send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 1 });
+    if (s.swipe) { // a one-finger drag: {swipe:[[x1,y1],[x2,y2]], ms}
+      const [[x1, y1], [x2, y2]] = s.swipe, n = 10, ms = s.ms || 300;
+      await send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: x1, y: y1 }] });
+      for (let k = 1; k <= n; k++) { await sleep(ms / n); await send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: x1 + (x2 - x1) * k / n, y: y1 + (y2 - y1) * k / n }] }); }
+      await send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    }
     if (s.down) { [mx, my] = s.down; await mouse('mouseMoved', mx, my); await mouse('mousePressed', mx, my, { button: 'left', clickCount: 1 }); }
     if (s.up) { [mx, my] = s.up; await mouse('mouseReleased', mx, my, { button: 'left', clickCount: 1 }); }
     if (s.hold) { [mx, my] = s.hold; await mouse('mouseMoved', mx, my); await mouse('mousePressed', mx, my, { button: 'left', clickCount: 1 }); await sleep(s.ms || 1500); await mouse('mouseReleased', mx, my, { button: 'left', clickCount: 1 }); }

@@ -57,6 +57,7 @@
     icons.addEventListener('pointerover', e => { const b = e.target.closest('button'); if (b) setHot(b.dataset.n); });
     icons.addEventListener('pointerleave', () => setHot(null));
     plate($('#rep'), { fill: C.ink, lw: 3, drop: C.purple, dropOff: [4, 4], seed: 9 });
+    plate($('#back'), { fill: C.ink, lw: 3, drop: C.purple, dropOff: [4, 4], seed: 13 });
     $('#rep').addEventListener('click', openReport);
   }
   function buildIcons() {
@@ -208,8 +209,11 @@
       act.innerHTML = '<button type="button" class="copy again">TRY AGAIN</button> <a class="copy" href="paste.html">EDIT THE TEXT</a>';
       $('.again', act).addEventListener('click', () => location.reload());
     } else if (HC.total) {
-      lead.textContent = 'Click a ghost in the margin to see what its clause really means and what to ask for.';
+      const left = G.filter(g => !HC.caught.has(g.n)).length;
+      lead.textContent = left ? 'Click a ghost in the margin to see what its clause really means and what to ask for.' : 'Every ghost found is exorcised.';
       small.textContent = 'No ghost on a clause doesn\u2019t mean it\u2019s safe. Read every line.';
+      act.innerHTML = left ? '<button type="button" class="copy big go">NEXT GHOST \u25b8</button>' : '<button type="button" class="copy big rp">SEE THE REPORT \u25b8</button> <a class="copy" href="index.html">HOME</a>';
+      const b = $('button', act); b.addEventListener('click', () => (left ? goNext() : openReport()));
     } else {
       lead.textContent = 'This scan found no ghosts.';
       small.textContent = 'That doesn\u2019t mean this contract is safe. Read every line.';
@@ -221,7 +225,7 @@
   function layout() {
     dpr = devicePixelRatio || 1;
     const W = innerWidth, H = innerHeight;
-    mobile = W < 760; MS = mobile ? 0.6 : 1;
+    mobile = W < 1000; MS = mobile ? 0.6 : 1;
     document.body.classList.toggle('m', mobile);
     // the bottom sheet must not be clipped by the panel's hand-drawn outline: on phones it lives directly in <body>
     if (mobile && col.parentNode !== document.body) document.body.appendChild(col);
@@ -231,12 +235,15 @@
     else if (!mobile && exoBtn.parentNode === card) $('.row', fix).append(exoBtn);
     if (mobile) {
       P = { x: 8, y: 100, w: W - 16, h: H - 108 };
-      paperW = P.w - 12; paperX = 6; K = 0.86;
+      paperW = Math.min(P.w - 12, 720); paperX = Math.round((P.w - paperW) / 2); K = 0.86;
       col.style.left = ''; col.style.width = '';
     } else {
+      // the paper and the card column share the width; on a narrow window both shrink (the paper first) so neither is cut off
       P = { x: 22, y: 100, w: W - 44, h: H - 122 };
-      paperW = clamp(Math.round(W * 0.47), 620, 740); colW = clamp(Math.round(W * 0.35), 460, 540);
-      const gap = 44; paperX = Math.max(30, Math.round((P.w - paperW - gap - colW) / 2)); colX = paperX + paperW + gap;
+      colW = clamp(Math.round(W * 0.35), 400, 540);
+      const gap = W < 1240 ? 32 : 44, room = P.w - 60 - gap - colW;
+      paperW = Math.min(clamp(Math.round(W * 0.47), 470, 740), room);
+      paperX = Math.max(30, Math.round((P.w - paperW - gap - colW) / 2)); colX = paperX + paperW + gap;
       K = clamp((P.h - 6) / 772, 0.8, 1.06);
       col.style.left = colX + 'px'; col.style.width = colW + 'px';
     }
@@ -249,6 +256,7 @@
     drawRoom(); layoutSheet();
     plate($('.cap', intro), { fill: C.yellow, seed: 4 });
     plate($('#rep'), { fill: C.ink, lw: 3, drop: C.purple, dropOff: [4, 4], seed: 9 });
+    plate($('#back'), { fill: C.ink, lw: 3, drop: C.purple, dropOff: [4, 4], seed: 13 });
     if (cur) { layoutCard(); }
     // on phones the bottom sheet covers the lower part of the page: leave room to scroll the last clause above it
     if (mobile) endpad.style.minHeight = Math.round(col.offsetHeight + 30) + 'px'; else endpad.style.minHeight = '';
@@ -274,8 +282,14 @@
     copyBtn._label = std ? 'COPY STEPS' : 'COPY MESSAGE';
     copyBtn.textContent = copyBtn._label; copyBtn.classList.remove('done');
     copyBtn.hidden = std ? !(g.fix.steps || []).length : !g.fix.message;
-    exoBtn.classList.toggle('done', done); exoBtn.disabled = done;
-    $('.t', exoBtn).textContent = done ? 'EXORCISED' : (mobile ? 'HOLD TO EXORCISE' : 'HOLD TO EXORCISE');
+    setExo(done ? (G.some(x => !HC.caught.has(x.n)) ? 'next' : 'report') : 'hold');
+  }
+  // the big button under the ghost: hold to exorcise; once this ghost is gone it moves you on
+  function setExo(mode) {
+    exoBtn.dataset.mode = mode;
+    exoBtn.classList.toggle('go', mode !== 'hold'); exoBtn.disabled = false;
+    $('.t', exoBtn).textContent = mode === 'hold' ? 'HOLD TO EXORCISE' : mode === 'next' ? 'NEXT GHOST \u25b8' : 'SEE THE REPORT \u25b8';
+    exoBtn.setAttribute('aria-label', mode === 'hold' ? 'Press and hold to exorcise this ghost' : $('.t', exoBtn).textContent);
   }
   function buildBalloon() {
     const W = bal.offsetWidth;
@@ -349,7 +363,7 @@
     if (!cur) return; cur = null; markStates(); showMarks(null, false);
     card.hidden = true; intro.hidden = false; tail = null; balGeom = null;
     if (mobile) endpad.style.minHeight = Math.round(col.offsetHeight + 30) + 'px';
-    plate($('.cap', intro), { fill: C.yellow, seed: 4 });
+    buildIntro();
     if (!reduce) intro.animate([{ opacity: 0, transform: 'translateY(-8px)' }, { opacity: 1, transform: 'none' }], { duration: 240, easing: 'ease-out' });
     try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
   }
@@ -409,6 +423,7 @@
     if (moved && docEl) placeMarkers();
     $('#found').innerHTML = HC.counterHTML(list.length);
     if (cur) fillCard(HC.byN(cur));
+    else if (phase === 'ready') buildIntro();
   }
 
   // ---------- copy ----------
@@ -445,10 +460,11 @@
   }
   // markers start hidden; reveal() pops each one in when the final sweep passes its height (ones below the fold at the end)
   function reveal(ms) {
-    const st = scroller.scrollTop, t0 = performance.now();
+    const st = scroller.scrollTop; let last = 0;
     markers.forEach((m, i) => {
       const y = SHEET_TOP + m.top + m.cy - st, f = clamp(y / P.h, 0, 1.05);
-      const at = reduce ? 0 : (y > P.h ? ms + 120 + i * 90 : ms * f);
+      const at = reduce ? 0 : (y > P.h ? ms + 80 + i * 50 : ms * f);
+      last = Math.max(last, at);
       m.el.classList.add('hid');
       setTimeout(() => {
         m.el.classList.remove('hid');
@@ -457,30 +473,54 @@
         $('#found').innerHTML = `<b>${i + 1}</b> GHOST${i ? 'S' : ''} FOUND\u2026`;
       }, at);
     });
-    return new Promise(r => setTimeout(r, reduce ? 0 : Math.max(ms, ms + 120 + markers.length * 90) + 200));
+    return new Promise(r => setTimeout(r, reduce ? 0 : Math.max(ms, last) + 200));
   }
 
   // ---------- exorcise: hold the button; the ring fills; the soul is released ----------
   const HOLD_MS = 800;
-  let hold = null;
+  let hold = null, eatClick = false;
   function holdStart(e) {
-    if (exoBtn.disabled || hold || !cur) return;
+    if (exoBtn.dataset.mode !== 'hold' || hold || !cur) return;
     if (e && e.pointerId != null) try { exoBtn.setPointerCapture(e.pointerId); } catch (x) {}
     const fg = $('.ring .fg', exoBtn), n = cur;
     exoBtn.classList.add('holding');
     const a = fg.animate([{ strokeDashoffset: 107 }, { strokeDashoffset: 0 }], { duration: HOLD_MS, easing: 'linear', fill: 'forwards' });
-    hold = { a, n };
-    a.finished.then(() => { if (hold && hold.a === a) { hold = null; exoBtn.classList.remove('holding'); a.cancel(); exorcise(n); } }).catch(() => {});
+    hold = { a, n, t0: performance.now() };
+    a.finished.then(() => { if (hold && hold.a === a) { hold = null; exoBtn.classList.remove('holding'); a.cancel(); eatClick = true; exorcise(n); } }).catch(() => {});
   }
   function holdEnd() {
     if (!hold) return; const h = hold; hold = null; exoBtn.classList.remove('holding');
     h.a.cancel();
+    if (performance.now() - h.t0 < HOLD_MS) holdHint();
   }
-  exoBtn.addEventListener('pointerdown', e => { e.preventDefault(); holdStart(e); });
+  // a quick click does nothing by design; say so, so the button never looks broken
+  function holdHint() {
+    const t = $('.t', exoBtn);
+    t.textContent = 'KEEP HOLDING\u2026'; exoBtn.classList.add('hint');
+    if (!reduce) exoBtn.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-6px) rotate(-1deg)' }, { transform: 'translateX(6px) rotate(1deg)' }, { transform: 'translateX(-3px)' }, { transform: 'translateX(0)' }], { duration: 320 });
+    clearTimeout(exoBtn._hint);
+    exoBtn._hint = setTimeout(() => { exoBtn.classList.remove('hint'); if (exoBtn.dataset.mode === 'hold') t.textContent = 'HOLD TO EXORCISE'; }, 1400);
+  }
+  exoBtn.addEventListener('pointerdown', e => { eatClick = false; if (exoBtn.dataset.mode !== 'hold') return; e.preventDefault(); holdStart(e); });
   ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(t => exoBtn.addEventListener(t, holdEnd));
-  exoBtn.addEventListener('keydown', e => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); holdStart(); } });
-  exoBtn.addEventListener('keyup', e => { if (e.key === ' ' || e.key === 'Enter') holdEnd(); });
+  exoBtn.addEventListener('keydown', e => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat && exoBtn.dataset.mode === 'hold') { e.preventDefault(); eatClick = false; holdStart(); } });
+  exoBtn.addEventListener('keyup', e => { if ((e.key === ' ' || e.key === 'Enter') && hold) { e.preventDefault(); holdEnd(); } });
+  exoBtn.addEventListener('click', () => {
+    if (eatClick) { eatClick = false; return; } // the release of the hold that just exorcised this ghost
+    if (exoBtn.dataset.mode === 'next') goNext();
+    else if (exoBtn.dataset.mode === 'report') openReport();
+  });
   exoBtn.addEventListener('contextmenu', e => e.preventDefault());
+
+  // the next ghost to visit: from the open one, the next not yet exorcised in reading order; with none open, the worst one
+  function nextGhost(from) {
+    const left = G.filter(g => !HC.caught.has(g.n));
+    if (!left.length) return null;
+    if (from == null) return left.slice().sort((a, b) => b.level - a.level || a.b - b.b || a.start - b.start)[0];
+    const i = G.findIndex(g => g.n === from);
+    return G.slice(i + 1).concat(G.slice(0, i + 1)).find(g => !HC.caught.has(g.n)) || null;
+  }
+  function goNext() { const g = nextGhost(cur); if (g) open(g.n); else openReport(); }
 
   function exorcise(n) {
     const g = HC.byN(n), m = byN[n]; if (!g || HC.caught.has(n)) return;
@@ -493,13 +533,12 @@
         { duration: 1300, easing: 'ease-out', fill: 'forwards' }).finished.then(() => w.remove());
       m.soul.animate([{ filter: 'brightness(2.4) drop-shadow(0 0 14px #c6f04a)', transform: 'scale(1.3)' }, { filter: 'none', transform: 'none' }], { duration: 700, easing: 'ease-out' });
     }
-    if (!reduce) cap.animate([{ transform: 'rotate(-1.4deg) scale(1.04)' }, { transform: 'rotate(-1.4deg)' }], { duration: 260 });
-    const left = G.filter(x => !HC.caught.has(x.n));
-    setTimeout(() => {
-      if (cur !== n) return;
-      if (!left.length) openReport();
-      else { const i = G.findIndex(x => x.n === n), nx = G.slice(i + 1).concat(G.slice(0, i)).find(x => !HC.caught.has(x.n)); if (nx) open(nx.n); }
-    }, reduce ? 200 : 1150);
+    if (!reduce) {
+      cap.animate([{ transform: 'rotate(-1.4deg) scale(1.04)' }, { transform: 'rotate(-1.4deg)' }], { duration: 260 });
+      exoBtn.animate([{ transform: 'scale(.92)' }, { transform: 'scale(1.04)' }, { transform: 'none' }], { duration: 360, easing: 'cubic-bezier(.3,1.5,.5,1)' });
+    }
+    // the last one: the report opens by itself after the release has played; otherwise the user moves on when ready
+    if (!G.some(x => !HC.caught.has(x.n))) setTimeout(() => { if (cur === n && report.hidden) openReport(); }, reduce ? 300 : 1500);
   }
 
   // ---------- the report ----------
@@ -560,6 +599,21 @@
   scroller.addEventListener('pointerdown', () => { tween = null; });
   scroller.addEventListener('click', e => { if (e.target === scroller || e.target.classList.contains('endpad')) close(); });
   $('.x', card).addEventListener('click', close);
+  // phones: pull the bottom sheet down to close it (only when its content is scrolled to the top)
+  let pull = null;
+  col.addEventListener('touchstart', e => { if (!mobile || !cur || col.scrollTop > 0 || e.target.closest('.exo')) return; pull = { y: e.touches[0].clientY, dy: 0 }; }, { passive: true });
+  col.addEventListener('touchmove', e => {
+    if (!pull) return;
+    const dy = e.touches[0].clientY - pull.y;
+    if (dy <= 0) { if (pull.dy) { pull.dy = 0; col.style.transform = ''; } return; }
+    e.preventDefault(); pull.dy = dy; col.style.transition = 'none'; col.style.transform = `translateY(${Math.round(dy)}px)`;
+  }, { passive: false });
+  col.addEventListener('touchend', () => {
+    if (!pull) return; const d = pull.dy; pull = null;
+    col.style.transition = 'transform .2s ease-out';
+    if (d > 90) { col.style.transform = 'translateY(100%)'; setTimeout(() => { close(); col.style.transition = 'none'; col.style.transform = ''; }, 200); }
+    else { col.style.transform = ''; setTimeout(() => { col.style.transition = ''; }, 220); }
+  });
   $('.prev', card).addEventListener('click', () => step(-1));
   $('.next', card).addEventListener('click', () => step(1));
   let rz = 0, rzT = 0;
@@ -603,10 +657,12 @@
     layout(); requestAnimationFrame(frame); ro.observe(docEl);
     scroller.focus({ preventScroll: true }); // arrow keys and Page Down scroll the contract right away
     document.title = 'Clausegeist \u00b7 ' + (DOC.sample ? 'Sample lease' : 'Your contract');
-    // the scan: one sweep for the precomputed sample; for a pasted contract the sweep repeats until the answer arrives
+    // the scan: the precomputed sample goes straight to the revealing sweep; for a pasted contract the sweep repeats until
+    // the answer arrives, then one last sweep reveals the ghosts
     let settled = false;
     const res = HC.ready.then(v => ({ v }), e => ({ e })).finally(() => { settled = true; });
-    if (!reduce) { do { await sweep(1500); } while (!settled); }
+    await Promise.race([res, new Promise(r => setTimeout(r, 250))]);
+    if (!settled && !reduce) { do { await sweep(1500); } while (!settled); }
     const { e: err } = await res;
     if (err) {
       phase = 'error'; $('#found').innerHTML = 'SCAN FAILED'; buildIntro(err); return;
@@ -616,7 +672,10 @@
     const revealMs = 1500;
     sweep(revealMs); await reveal(revealMs);
     refreshCaught(); buildIntro();
-    const h = /^#(\d+)$/.exec(location.hash); if (h && HC.byN(h[1])) open(h[1]);
+    // guide the first step: open the worst ghost not yet exorcised (or the one named in the address, e.g. #3)
+    const h = /^#(\d+)$/.exec(location.hash);
+    if (h && HC.byN(h[1])) open(h[1]);
+    else { const w = nextGhost(null); if (w) setTimeout(() => { if (!cur && report.hidden) open(w.n); }, reduce ? 0 : 450); }
     window.LIT = { open, close, step, layout, refresh: refreshCaught, report: openReport, exorcise,
       perf: () => { const r = { frames: perfN, avgMs: +(perfMs / Math.max(1, perfN)).toFixed(2), maxMs: +perfMax.toFixed(2) }; perfMs = perfN = perfMax = 0; return r; },
       state: () => ({ phase, cur, hot, scrollTop: Math.round(scroller.scrollTop), caught: HC.caught.list(), k: K, mobile,

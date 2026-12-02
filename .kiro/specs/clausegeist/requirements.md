@@ -28,7 +28,8 @@ EARS style: WHEN / WHILE / IF ... THE SYSTEM SHALL ...
 - R4.1 THE SYSTEM SHALL mark each ghost's clause with a thin underline and the wronged-soul portrait of its trap type in the margin.
 - R4.2 WHEN the user opens a ghost THE SYSTEM SHALL highlight only that clause and show: the species name, the section, the trap type, the strength, "found word for word in the contract", what the clause means for the user, and the fix.
 - R4.3 WHERE the contract is negotiable THE SYSTEM SHALL give the change to ask for, a rewritten clause and a message the user can copy. WHERE it is take-it-or-leave-it THE SYSTEM SHALL give self-protection steps instead.
-- R4.4 WHEN the user holds the exorcise button for 0.8 s THE SYSTEM SHALL release the ghost (the portrait changes to its freed drawing) and move on to the next ghost not yet exorcised.
+- R4.4 WHEN the user holds the exorcise button for 0.8 s THE SYSTEM SHALL release the ghost (the portrait changes to its freed drawing) and turn the button into "NEXT GHOST", which opens the next ghost not yet exorcised. A quick click SHALL shake the button and say "KEEP HOLDING…".
+- R4.4a WHEN the scan finishes THE SYSTEM SHALL open the strongest ghost first. THE SYSTEM SHALL always show a HOME button on the contract page and on the report.
 - R4.5 THE SYSTEM SHALL show the counter as "N GHOSTS FOUND · n EXORCISED" everywhere, never "n / N".
 - R4.6 THE SYSTEM SHALL never move or cover the clause's own text when it reveals a ghost.
 - R4.7 IF no ghosts are found THEN THE SYSTEM SHALL say so and that this does not make the contract safe.
@@ -39,7 +40,7 @@ EARS style: WHEN / WHILE / IF ... THE SYSTEM SHALL ...
 - R5.3 THE SYSTEM SHALL show the species found, the counter, a way to copy all messages, and "Not legal advice. A clause with no ghost is not automatically safe."
 
 ## R6. Phones
-- R6.1 WHEN the window is narrower than 760 px THE SYSTEM SHALL show the contract full width with smaller portraits, and open ghosts in a bottom sheet with the hold button right under the ghost's words.
+- R6.1 WHEN the window is narrower than 1000 px THE SYSTEM SHALL show the contract full width with smaller portraits, and open ghosts in a bottom sheet with the hold button right under the ghost's words. Pulling the sheet down SHALL close it.
 
 ## R7. Cost, safety and hosting
 - R7.1 THE SYSTEM SHALL serve the sample lease without calling the model, so judges cost nothing.

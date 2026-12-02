@@ -1,0 +1,7 @@
+[{"wait":300},{"eval":"sessionStorage.clear(); 'c'"},{"eval":"location.reload(); 'r'"},{"wait":6000},
+ {"move":[1300,860]},{"wait":200,"shot":"auto-open"},
+ {"eval":"JSON.stringify(LIT.state().cur)"},
+ {"clickSel":".exo"},{"wait":250,"shot":"click-hint"},
+ {"eval":"const b=document.querySelector('.exo').getBoundingClientRect(); window.__exo=[Math.round(b.left+b.width/2), Math.round(b.top+b.height/2)]; JSON.stringify(window.__exo)"},
+ {"wait":1500},
+ {"eval":"JSON.stringify(document.querySelector('.exo .t').textContent)"}]

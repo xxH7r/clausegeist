@@ -51,8 +51,9 @@ Official category brief: "Build any app but show us a haunting user interface th
 ## Contract page
 - The scan: a slime-green line sweeps the page; portraits pop in as the line passes their clauses.
 - The ghost card: species name, section, trap type, strength, "found word for word in the contract", the ghost's words in a balloon whose tail reaches the portrait, then the exorcism (what to ask for, rewritten clause, message, or self-protection steps).
-- Hold to exorcise: a thin ring fills around a clear centre for 0.8 s; on release the portrait changes to its freed drawing and the next ghost opens.
-- Phones: the contract fills the screen with smaller portraits; the card is a bottom sheet with the hold button right under the ghost's words.
+- Hold to exorcise: a thin ring fills around a clear centre for 0.8 s; on release the portrait changes to its freed drawing and the button becomes NEXT GHOST. The page never jumps on by itself, except to the report after the last ghost. A quick click shakes the button and says KEEP HOLDING….
+- After the scan the strongest ghost opens by itself. HOME is always one click away (header and report).
+- Phones and windows under 1000 px: the contract fills the screen with smaller portraits; the card is a bottom sheet with the hold button right under the ghost's words; pull it down to close it.
 
 ## Home page
 - A comic-magazine cover: masthead CLAUSEGEIST with slime drips; red strap "Find the ghosts in your fine print."; a corner box cycling the eight species; a round red seal "NOT LEGAL ADVICE / READ EVERY LINE"; a yellow caption explaining the product.
