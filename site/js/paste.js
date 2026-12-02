@@ -42,7 +42,7 @@
     const f = $('#frame'), p = $('#panel').getBoundingClientRect(), w = p.width, h = p.height;
     const d = polyD(rectPts(0, 0, w, h, 5, 2, 40));
     $('#panel').style.clipPath = `path('${d}')`;
-    f.style.left = p.left + 'px'; f.style.top = p.top + 'px';
+    f.style.left = (p.left + scrollX) + 'px'; f.style.top = (p.top + scrollY) + 'px'; // page coordinates: the outline scrolls with the panel
     f.setAttribute('width', w); f.setAttribute('height', h); f.setAttribute('viewBox', `0 0 ${w} ${h}`);
     f.innerHTML = `<path d="${d}" fill="none" stroke="${C.ink}" stroke-width="7" stroke-linejoin="round"/>`;
   }
@@ -90,6 +90,7 @@
     $('#ghost').innerHTML = `<svg viewBox="0 0 400 520" aria-hidden="true">${Fogged.ghost({ id: 'pg', k: 1.25, p: 1 })}</svg>`;
     const lay = () => { frame(); plate(form, { fill: C.paper, seed: 3, drop: 'rgba(20,8,44,.55)', dropOff: [10, 12], lw: 3.5, step: 40 }); plate($('.go'), { fill: C.ink, seed: 7, drop: C.purple, dropOff: [5, 6], lw: 3.4 }); plate($('#back'), { fill: C.ink, lw: 3, drop: C.purple, dropOff: [4, 4], seed: 13 }); balloon(); };
     lay(); addEventListener('resize', lay);
+    if (window.ResizeObserver) new ResizeObserver(() => frame()).observe($('#panel')); // e.g. the text box dragged taller
     document.body.classList.add('in');
   });
 })();

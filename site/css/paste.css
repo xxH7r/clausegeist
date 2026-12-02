@@ -23,7 +23,7 @@ svg.plate, svg.word, svg.shape { position: absolute; overflow: visible; pointer-
 #back:active { transform: translate(2px, 2px); }
 
 #panel { position: relative; margin: 0 22px 22px; min-height: calc(100vh - 122px); background: radial-gradient(ellipse 60% 90% at 50% 0%, #4b2a85 0 70%, #331c66 70% 85%, #22134a 85%); overflow: hidden; }
-#frame { position: fixed; overflow: visible; pointer-events: none; z-index: 5; }
+#frame { position: absolute; overflow: visible; pointer-events: none; z-index: 5; }
 .wrap { display: flex; gap: 40px; align-items: flex-start; justify-content: center; padding: 36px 30px 40px; }
 
 .paper { position: relative; width: min(760px, 100%); padding: 28px 30px 22px; }
