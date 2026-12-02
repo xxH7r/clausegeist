@@ -1,7 +1,0 @@
-[{"wait":300},{"eval":"sessionStorage.clear(); location.reload(); 'r'"},{"wait":6000},
- {"move":[1156,766]},{"down":[1156,766]},{"wait":1100},{"up":[1156,766]},{"wait":500,"shot":"after-hold"},
- {"eval":"JSON.stringify([document.querySelector('.exo .t').textContent, HC.caught.list(), LIT.state().cur])"},
- {"wait":1200},{"clickSel":".exo"},{"wait":1200,"shot":"next"},
- {"eval":"JSON.stringify(LIT.state().cur)"},
- {"key":"Escape"},{"wait":600,"shot":"intro"},
- {"eval":"HC.ghosts.forEach(g=>HC.caught.add(g.n)); LIT.refresh(); LIT.open('1'); 'all'"},{"wait":1200},{"key":"Escape"},{"wait":600,"shot":"intro-done"}]
