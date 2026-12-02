@@ -1,0 +1,39 @@
+NIGHTJAR NOTES - TERMS OF SERVICE (example written for testing)
+
+Last updated: November 1, 2026
+
+Welcome to Nightjar Notes, a note-taking and journaling app provided by Nightjar Labs, Inc. ("Nightjar", "we", "us"). By creating an account or using the app, you agree to these Terms of Service (the "Terms").
+
+1. Your Account. You must be at least 16 years old to use Nightjar Notes. You are responsible for all activity on your account, whether or not you authorized it.
+
+2. Subscriptions and Free Trials. Nightjar Plus is offered as a monthly or annual subscription. If you start a free trial, your subscription will begin automatically at the end of the trial and your payment method will be charged the then-current price, unless you cancel at least 48 hours before the trial ends.
+
+3. Automatic Renewal. Your subscription renews automatically at the end of each billing period until you cancel. You may cancel only through the account settings page in the app. Deleting the app does not cancel your subscription.
+
+4. Price Changes. We may change subscription prices at any time. Price changes take effect at the start of your next billing period, and your continued use of the service after the change means you accept the new price.
+
+5. Refunds. All payments are non-refundable, including for partial billing periods, unused features and periods when the service was unavailable.
+
+6. Your Content. You keep ownership of the notes, images and recordings you upload ("Your Content"). By uploading Your Content, you grant Nightjar a worldwide, perpetual, irrevocable, royalty-free license to use, copy, modify, display and create derivative works from Your Content, including to train and improve our machine learning models.
+
+7. Data. We may share information about how you use the app, including inferred interests, with our partners for advertising and analytics purposes. You can read more in our Privacy Policy.
+
+8. Acceptable Use. You may not use the service in any way we consider inappropriate. We may remove any content or suspend any account at our sole discretion, with or without notice.
+
+9. Termination. We may terminate your account at any time for any reason. If we terminate your account, we may delete Your Content without giving you a chance to export it.
+
+10. Changes to These Terms. We may modify these Terms at any time by posting the revised Terms in the app. Your continued use of the service after the changes are posted constitutes your acceptance of the revised Terms.
+
+11. Disclaimer. The service is provided "as is" and "as available". We do not guarantee that the service will be uninterrupted, secure or free of errors, or that Your Content will not be lost.
+
+12. Limitation of Liability. To the fullest extent permitted by law, Nightjar's total liability to you for all claims arising out of or related to the service is limited to the greater of ten U.S. dollars ($10) or the amount you paid us in the past three (3) months.
+
+13. Indemnification. You agree to defend and indemnify Nightjar and its employees from any claims, damages and expenses, including attorneys' fees, arising from your use of the service.
+
+14. Arbitration and Class Action Waiver. Any dispute between you and Nightjar will be resolved by binding individual arbitration, and you waive your right to a jury trial and to participate in a class action. You may opt out of this arbitration agreement by sending written notice to Nightjar within thirty (30) days after you first accept these Terms.
+
+15. Time Limit for Claims. Any claim arising out of or related to these Terms or the service must be filed within one (1) year after the claim arose, or it is permanently barred.
+
+16. Governing Law. These Terms are governed by the laws of the State of Delaware, and any matter not subject to arbitration shall be brought exclusively in the state or federal courts located in Wilmington, Delaware.
+
+17. Contact. Questions about these Terms can be sent to legal@nightjar.example.

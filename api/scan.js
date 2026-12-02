@@ -43,7 +43,9 @@ Rules for every ghost:
 - level: 1 = weak, 2 = medium, 3 = strong (how much it can hurt the user).
 - says: what this clause means for the user, in plain English, second person, at most 22 words, concrete, using the clause's own numbers. Not in the first person.
 - Never say a clause is illegal, unlawful, void, unenforceable or invalid. Never cite laws or cases. You describe what the words do; you do not judge legality.
-- Flag only clauses that really work against the user. Balanced boilerplate is not a ghost. Return at most 12 ghosts, the most harmful first. Returning none is fine.
+- Flag only clauses that really work against the user. Balanced boilerplate is not a ghost. Returning none is fine.
+- Be thorough: read every block, one by one, to the end. A one-sided contract usually has many ghosts, not just the first few you notice. Common ones: automatic renewal and hard cancellation, non-refundable payments, price or fee increases, penalties, licences to the user's content or data, termination or deletion at will, caps on the other side's liability, indemnities, waivers of claims, forced arbitration and class-action waivers, opt-out windows and short time limits for claims, one-sided changes to the terms, non-competes.
+- Return at most 12 ghosts. If there are more, keep the most harmful ones.
 
 Also decide the contract kind:
 - negotiable: a contract the user can discuss before signing (lease, freelance or service agreement, employment offer, loan or purchase agreement).
