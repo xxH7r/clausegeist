@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Haunted Contract · ghost species · direction A (eye family)</title>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@400;700&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=block" rel="stylesheet">
+<style>
+  html, body { margin: 0; background: #1c0f33; }
+  section.sheet { width: max-content; margin: 0 0 24px; }
+  canvas { display: block; }
+</style>
+</head><body>
+<script src="../../lease.js"></script>
+<script src="lib.js"></script><script src="kit.js"></script><script src="props.js"></script>
+<script src="sp-lock.js"></script><script src="sp-money.js"></script><script src="sp-rules.js"></script><script src="sp-risk.js"></script>
+<script src="sp-rights.js"></script><script src="sp-dispute.js"></script><script src="sp-deadline.js"></script><script src="sp-vague.js"></script>
+<script src="sheet.js"></script><script src="sheet2.js"></script>
+<script>
+// ?sp=lock,money (default: every species that is loaded) &part=cards|family|stays|all
+(async () => {
+  await Promise.all(['20px Bangers', '700 15px "Comic Neue"', '400 15px "Comic Neue"', '17px "Libre Caslon Text"', 'bold 17px "Libre Caslon Text"', 'italic 17px "Libre Caslon Text"'].map(f => document.fonts.load(f)));
+  const q = new URLSearchParams(location.search), want = (q.get('sp') || '').split(',').filter(Boolean), part = q.get('part') || 'all';
+  const list = SHEET.ORDER.filter(k => SPC[k] && (!want.length || want.includes(k)));
+  const t0 = performance.now();
+  if (part === 'all' || part === 'cards') for (const k of list) { SHEET.card(document.body, SPC[k]); await new Promise(r => setTimeout(r, 0)); }
+  if ((part === 'all' || part === 'family') && SHEET.family) SHEET.family(document.body);
+  if ((part === 'all' || part === 'stays') && SHEET.stays) SHEET.stays(document.body);
+  console.log('drawn in', Math.round(performance.now() - t0), 'ms');
+  window.__done = true;
+})().catch(e => { console.error(e && e.stack || e); window.__done = true; });
+</script>
+</body></html>

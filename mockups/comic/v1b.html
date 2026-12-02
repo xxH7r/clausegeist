@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>v1b horror comic, flat (light texture)</title>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@700&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=block" rel="stylesheet">
+<style>html,body{margin:0;background:#111;overflow:hidden}canvas{display:block}</style>
+</head><body><canvas id="c"></canvas>
+<script src="../lease.js"></script><script src="lib.js"></script><script src="eye.js"></script><script src="scene.js"></script><script src="ui2.js"></script><script src="render.js"></script>
+<script>
+// Same as v1, but the darkness is flat comic colour bands instead of full-screen hatching + dots; no grain.
+const C = L.C;
+renderStyle({
+  roomFill: C.violet, darkDots: [], grain: false,
+  flat: { light: '#fff1bf', bands: [[0.06, '#b59cdb'], [0.6, '#5d4296']], edge: '#16110f', ring: ['#7d5bb8', 8, 0.26, 0.45] },
+  headInk: C.ink, mastSize: 64, mastFill: C.yellow, mastDrop: C.red, mastDepth: 6, btnFill: C.yellow, btnInk: C.ink, btnText: 'LIGHTS ON',
+  capFill: C.yellow, capInk: C.ink, holdFill: C.yellow, holdInk: C.ink, holdRing: C.red, money: C.red,
+  sfx: { size: 78, fill: C.orange, drop: C.purple }
+});
+</script>
+</body></html>

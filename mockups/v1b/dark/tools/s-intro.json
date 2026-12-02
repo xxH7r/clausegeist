@@ -1,0 +1,16 @@
+[
+  { "note": "intro: room light on, flicker off, flashlight clicks on (timing approximate)" },
+  { "wait": 330, "shot": "a-room-light" },
+  { "wait": 450, "shot": "b-dark" },
+  { "wait": 1400, "shot": "c-beam-on" },
+  { "note": "reload keeps caught ghosts within the tab" },
+  { "eval": "HC.caught.add('7'), location.href = 'dark.html', 'navigated without ?reset'" },
+  { "wait": 2600, "eval": "JSON.stringify({ caught: HC.caught.list(), cnt: document.getElementById('cnt').textContent })" },
+  { "note": "a short click on a ghost does not exorcise it" },
+  { "moveEval": "__dark.where('3').quote" },
+  { "wait": 1500 },
+  { "eval": "new Promise(r => { const p = __dark.where('3').quote, ev = o => document.getElementById('stage').dispatchEvent(new MouseEvent(o, { clientX: p[0], clientY: p[1], bubbles: true, button: 0 })); ev('mousedown'); setTimeout(() => { window.dispatchEvent(new MouseEvent('mouseup')); setTimeout(() => r(JSON.stringify({ caught: HC.caught.list(), active: __dark.active && __dark.active.n })), 600); }, 250); })" },
+  { "note": "light leaves the ghost: it hides again" },
+  { "move": [110, 300] },
+  { "wait": 1400, "eval": "JSON.stringify({ active: __dark.active ? __dark.active.n : null })", "shot": "d-left-ghost" }
+]

@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>v1 horror comic, pared down</title>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@700&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=block" rel="stylesheet">
+<style>html,body{margin:0;background:#111;overflow:hidden}canvas{display:block}</style>
+</head><body><canvas id="c"></canvas>
+<script src="../lease.js"></script><script src="lib.js"></script><script src="eye.js"></script><script src="scene.js"></script><script src="ui2.js"></script><script src="render.js"></script>
+<script>
+const C = L.C;
+renderStyle({
+  roomFill: C.violet, lightTint: 'rgba(248,211,58,.38)', darkDots: [[C.purple, 9, 0.26, 1]],
+  headInk: C.ink, mastSize: 64, mastW: 470, mastFill: C.yellow, mastDrop: C.red, mastDepth: 6, btnFill: C.yellow, btnInk: C.ink, btnText: 'LIGHTS ON',
+  capFill: C.yellow, capInk: C.ink, holdFill: C.yellow, holdInk: C.ink, holdRing: C.red, money: C.red,
+  sfx: { size: 78, fill: C.orange, drop: C.purple }
+});
+</script>
+</body></html>

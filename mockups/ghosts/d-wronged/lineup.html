@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Wronged souls · all eight at actual size</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@400;700&display=block" rel="stylesheet">
+<style>
+  :root { --ink: #16110f; --cream: #fbf3dc; --purple: #5a2f8c; --yellow: #f8d33a; --red: #cf2430; --zh: 'Microsoft YaHei', sans-serif; }
+  html, body { margin: 0; background: var(--cream); color: var(--ink); }
+  body { width: 1240px; height: 340px; position: relative; overflow: hidden; font-family: 'Comic Neue', sans-serif; }
+  .zh { font-family: var(--zh); color: var(--purple); }
+  h1 { position: absolute; left: 30px; top: 18px; margin: 0; font: 400 34px/1 Bangers; letter-spacing: .04em; color: var(--yellow); -webkit-text-stroke: 1.6px var(--ink); text-shadow: 3px 3px 0 var(--red); }
+  .sub { position: absolute; left: 30px; top: 60px; font-size: 14px; }
+  .row { position: absolute; left: 30px; top: 104px; width: 1180px; height: 206px; background: #f1e3bf; border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); display: flex; justify-content: space-around; align-items: flex-start; padding-top: 18px; box-sizing: border-box; }
+  .one { width: 142px; display: flex; flex-direction: column; align-items: center; }
+  .one .pic { height: 120px; display: flex; align-items: flex-start; }
+  .one .n { margin-top: 8px; font: 400 15px/1 Bangers; letter-spacing: .05em; text-align: center; }
+  .one .n .zh { display: block; font-size: 12px; letter-spacing: 0; margin-top: 3px; }
+</style>
+</head>
+<body>
+  <h1>WRONGED SOULS · ALL EIGHT AT ACTUAL SIZE</h1>
+  <div class="sub zh">冤魂方向 · 8 种陷阱各一只，按合同页边的实际大小并排</div>
+  <div class="row" id="row"></div>
+<script src="silenced.js"></script>
+<script src="chained.js"></script>
+<script src="wronged-kit.js"></script>
+<script src="drained.js"></script>
+<script src="crushed.js"></script>
+<script src="rewritten.js"></script>
+<script src="taken.js"></script>
+<script src="fogged.js"></script>
+<script src="runout.js"></script>
+<script>
+  const list = [
+    ['§2 THE CHAINED', '被锁住的人 · 把你锁住', Chained.portrait({ id: 'l1' })],
+    ['§4 THE DRAINED', '被榨干的人 · 钱往外流', Drained.portrait({ id: 'l2' })],
+    ['§6 THE REWRITTEN', '被改写的人 · 随时改规则', Rewritten.portrait({ id: 'l3' })],
+    ['§7 THE FOGGED', '被糊掉的人 · 故意含糊', Fogged.portrait({ id: 'l4' })],
+    ['§8 THE CRUSHED', '被压扁的人 · 风险压给你', Crushed.portrait({ id: 'l5' })],
+    ['§9 THE SILENCED', '被封口的人 · 争议对你不利', Silenced.portrait({ id: 'l6' })],
+    ['§10 THE TAKEN', '被拿走的人 · 拿走你的权利', Taken.portrait({ id: 'l7' })],
+    ['EXAMPLE · THE EXPIRED', '时间漏光的人 · 暗藏期限', RunOut.portrait({ id: 'l8' })]
+  ];
+  document.getElementById('row').innerHTML = list.map(([n, zh, svg]) => `<div class="one"><div class="pic">${svg}</div><div class="n">${n}<span class="zh">${zh}</span></div></div>`).join('');
+  document.fonts.ready.then(() => { document.title = 'done'; });
+</script>
+</body>
+</html>

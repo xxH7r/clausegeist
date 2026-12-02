@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Clausegeist · Home, layout A (comic cover) · mockup</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@400;700&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=block" rel="stylesheet">
+<link rel="stylesheet" href="a.css">
+</head><body class="zh-on">
+<!-- Home page, layout A: a 1950s horror-comic cover. Throwaway mockup, designed at 1440x900 and scaled to fit the window. -->
+<div id="stage">
+
+  <main id="panel">
+    <div class="wall"></div><div class="glow"></div>
+    <div id="shadow"></div>
+    <div id="paper"><div class="pg"></div></div>
+    <svg id="under" aria-hidden="true"></svg>
+    <div id="ghosts"></div>
+    <svg id="over" aria-hidden="true"></svg>
+
+    <div id="cap" class="box">
+      <p>Paste in a contract. Every clause that works against you comes back as a wronged soul. Click one to see what that clause does to you, and what to ask for instead.</p>
+      <span class="zh">把合同贴进来。每一条对你不利的条款，都会变成一个冤魂回来。点开它，就能看到这条条款会怎样坑你，以及你该要求怎么改。</span>
+    </div>
+
+    <div id="bal">
+      <svg class="shape" aria-hidden="true"></svg>
+      <p>We all signed without reading.<br><b>Don’t be next!</b></p>
+      <span class="zh">我们都是没读就签了。<br>别成为下一个！</span>
+    </div>
+
+    <div id="cta">
+      <a class="btn main" href="../v1b/lit.html"><span class="t">Try the sample lease <svg viewBox="0 0 12 14" width="14" height="16" aria-hidden="true"><path d="M1.5 1.5l9 5.5-9 5.5z" fill="currentColor" stroke="#16110f" stroke-width="1.6" stroke-linejoin="round"/></svg></span><span class="zh">试试示例租房合同（点了会打开现在的合同页小样）</span></a>
+      <button class="btn own" type="button"><span class="t">Use your own contract</span><span class="zh">用你自己的合同</span></button>
+      <div class="note">Paste or upload <i>·</i> used only for the scan, never stored<span class="zh">可以粘贴或上传 · 只用来扫描，不会保存</span></div>
+    </div>
+  </main>
+  <svg id="frame" aria-hidden="true"></svg>
+
+  <div id="mast"><span class="zh">Clausegeist = clause（条款）+ geist（德语“鬼魂”）</span></div>
+  <div id="sub"><span class="t">Find the ghosts in your fine print.</span><span class="zh">找出合同小字里的鬼</span></div>
+
+  <div id="corner" class="box">
+    <div class="top">8 wronged souls</div>
+    <div class="pic"></div>
+    <div class="nm"></div>
+    <span class="zh"><b>8 种冤魂</b>，每种代表一类陷阱 · 现在这只：<em></em></span>
+  </div>
+
+  <div id="seal">
+    <svg viewBox="0 0 140 140" width="132" height="132" aria-hidden="true">
+      <defs><path id="ring" d="M70,70 m-49,0 a49,49 0 1,1 98,0 a49,49 0 1,1 -98,0"/></defs>
+      <circle cx="70" cy="70" r="64" fill="#fbf3dc" stroke="#cf2430" stroke-width="4"/>
+      <circle cx="70" cy="70" r="57" fill="none" stroke="#cf2430" stroke-width="1.6"/>
+      <circle cx="70" cy="70" r="38" fill="none" stroke="#cf2430" stroke-width="1.6"/>
+      <text font-family="Bangers" font-size="14.5" fill="#cf2430"><textPath href="#ring" startOffset="0" textLength="304" lengthAdjust="spacing">NOT LEGAL ADVICE ★ NOT LEGAL ADVICE ★</textPath></text>
+      <text x="70" y="64" text-anchor="middle" font-family="Bangers" font-size="17" letter-spacing="1" fill="#cf2430">READ</text>
+      <text x="70" y="82" text-anchor="middle" font-family="Bangers" font-size="17" letter-spacing="1" fill="#cf2430">EVERY LINE</text>
+    </svg>
+    <span class="zh">印章：不是法律意见 · 每一行都要自己读</span>
+  </div>
+
+</div>
+
+<div id="toast" role="status"></div>
+
+<!-- test only (not part of the design): Chinese glosses and motion switches -->
+<div id="tune">
+  <div class="tab">测试面板</div>
+  <div class="body">
+    <div class="row"><span>冤魂数量</span><button data-cast="8">8 只</button><button data-cast="3" class="on">3 只</button><button data-cast="1">1 只</button></div>
+    <div class="row"><span>说明框</span><button data-cap="1" class="on">显示</button><button data-cap="0">隐藏</button></div>
+    <div class="row"><span>中文对照</span><button data-zh="1" class="on">开</button><button data-zh="0">关</button></div>
+    <div class="row"><span>动画</span><button data-mo="1" class="on">开</button><button data-mo="0">关</button></div>
+    <div class="row"><span>开场</span><button data-replay="1">再放一遍</button></div>
+  </div>
+</div>
+
+<script src="../lease.js"></script>
+<script src="../v1b/lit/lib.js"></script>
+<script src="../ghosts/d-wronged/silenced.js"></script>
+<script src="../ghosts/d-wronged/chained.js"></script>
+<script src="../ghosts/d-wronged/wronged-kit.js"></script>
+<script src="../ghosts/d-wronged/drained.js"></script>
+<script src="../ghosts/d-wronged/crushed.js"></script>
+<script src="../ghosts/d-wronged/rewritten.js"></script>
+<script src="../ghosts/d-wronged/taken.js"></script>
+<script src="../ghosts/d-wronged/fogged.js"></script>
+<script src="../ghosts/d-wronged/runout.js"></script>
+<script src="a.js"></script>
+</body></html>

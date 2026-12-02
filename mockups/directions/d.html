@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Direction D</title>
+<link href="https://fonts.googleapis.com/css2?family=VT323&family=Tinos:wght@400;700&display=block" rel="stylesheet">
+<style>
+  body { margin: 0; background: #000; overflow: hidden; }
+  #s { position: relative; width: 1440px; height: 900px; overflow: hidden;
+    background: radial-gradient(ellipse at 45% 50%, #1c140d 0%, #0a0705 55%, #020101 100%); }
+  .doc { position: absolute; left: 250px; width: 760px; box-sizing: border-box; padding: 66px 80px; z-index: 1; transform: rotate(-2.4deg);
+    background: #ebe8df; color: #1e1e1e; font: 16px/1.55 'Tinos', 'Times New Roman', serif; filter: blur(.45px) contrast(1.08);
+    box-shadow: 0 25px 60px rgba(0,0,0,.8); }
+  .h1 { text-align: center; font-weight: 700; font-size: 21px; letter-spacing: .04em; }
+  .h2 { text-align: center; font-size: 14px; margin: 4px 0 30px; }
+  .cl { margin-bottom: 14px; text-align: justify; } .cl b { margin-right: 6px; }
+  .glitch { text-shadow: -2px 0 rgba(255,0,70,.6), 2px 0 rgba(0,230,255,.55); }
+  .copy { position: absolute; left: 80px; right: 80px; text-align: justify; text-shadow: -3px 0 rgba(255,0,70,.7), 3px 0 rgba(0,230,255,.6); }
+  .dark { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+  .bloom { position: absolute; inset: 0; z-index: 4; pointer-events: none; mix-blend-mode: screen; }
+  .scan { position: absolute; inset: 0; z-index: 7; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(0,0,0,.22) 0 1px, transparent 1px 3px); }
+  .vig { position: absolute; inset: 0; z-index: 8; pointer-events: none; background: radial-gradient(ellipse at 50% 50%, transparent 55%, rgba(0,0,0,.75) 100%); }
+  .osd { position: absolute; z-index: 9; font: 34px/1 'VT323', monospace; color: #f4f4f0; letter-spacing: .04em;
+    text-shadow: 2px 2px 0 rgba(0,0,0,.65), -1px 0 rgba(255,0,70,.5), 1px 0 rgba(0,230,255,.45); }
+  .rec { color: #ff2a2a; } .small { font-size: 26px; }
+  .bat { display: inline-block; width: 46px; height: 20px; border: 3px solid #f4f4f0; position: relative; vertical-align: -2px; margin-left: 14px; box-sizing: border-box; }
+  .bat::after { content: ''; position: absolute; right: -8px; top: 4px; width: 4px; height: 7px; background: #f4f4f0; }
+  .bat i { position: absolute; left: 3px; top: 3px; bottom: 3px; width: 22px; background: #f4f4f0; }
+  .cap { position: absolute; z-index: 9; left: 50%; transform: translateX(-50%); bottom: 112px; text-align: center; width: 1100px; }
+  .cap .lab { font: 28px 'VT323', monospace; color: #ffd400; letter-spacing: .08em; text-shadow: 2px 2px 0 rgba(0,0,0,.7); }
+  .cap .line { display: inline-block; margin-top: 8px; padding: 6px 16px; background: rgba(0,0,0,.78); font: 42px/1.05 'VT323', monospace; color: #fff; letter-spacing: .02em; }
+  .menu { position: absolute; z-index: 9; left: 50%; transform: translateX(-50%); bottom: 54px; font: 32px 'VT323', monospace; color: #f4f4f0;
+    display: flex; gap: 46px; text-shadow: 2px 2px 0 rgba(0,0,0,.7); }
+  .menu .sel { background: #f4f4f0; color: #000; padding: 0 10px; text-shadow: none; }
+</style></head>
+<body><div id="s"></div>
+<script src="../lease.js"></script><script src="figure.js"></script><script src="d.js"></script>
+</body></html>

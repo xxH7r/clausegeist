@@ -1,0 +1,1 @@
+[{"wait":4500},{"shot":"a-1"},{"eval":"document.body.classList.remove(\"zh-on\")"},{"wait":300},{"shot":"a-clean"}]

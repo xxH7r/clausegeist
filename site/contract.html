@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Clausegeist · The contract</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Clausegeist turns your contract into a haunted house: every clause that works against you comes back as a wronged soul.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@400;700&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=block" rel="stylesheet">
+<link rel="stylesheet" href="css/contract.css">
+</head><body>
+<header id="hdr">
+  <div class="count">
+    <div class="found" id="found" aria-live="polite"></div>
+    <div class="row"><span class="icons" id="icons"></span></div>
+  </div>
+  <a class="mast" id="mast" href="index.html" aria-label="Clausegeist home"><div class="sub" id="mastSub"></div></a>
+  <button id="rep" type="button" aria-label="Open the haunting report"><span class="lbl">REPORT</span></button>
+</header>
+
+<main id="panel">
+  <canvas id="room"></canvas>
+  <div id="scroller" tabindex="-1"><div id="sheet"></div><div class="endpad"></div></div>
+  <aside id="col"><div class="in">
+    <div id="intro"><div class="cap"><div class="lead"></div><div class="small"></div><div class="act"></div></div></div>
+    <div id="card" hidden>
+      <button class="x" type="button" aria-label="Close"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" stroke="#16110f" stroke-width="3.4" stroke-linecap="round"/></svg></button>
+      <div class="cap"><div class="nm"></div><div class="meta"></div><div class="ok"><svg viewBox="0 0 14 12" width="13" height="11" aria-hidden="true"><path d="M1.5 6.5l3.6 3.6L12.5 1.8" fill="none" stroke="#16110f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg> FOUND WORD FOR WORD IN THE CONTRACT</div></div>
+      <div class="bal"><p class="says"></p></div>
+      <div class="fix">
+        <div class="fh"><span class="t">THE EXORCISM</span><span class="draft"></span></div>
+        <div class="bd">
+          <div class="lb l-ask"></div><p class="ask"></p>
+          <div class="neg">
+            <div class="lb l-clause"></div><p class="clause"></p>
+            <div class="lb l-msg"></div>
+            <div class="msg"><p></p></div>
+          </div>
+          <ol class="steps"></ol>
+          <div class="row"><button class="copy" type="button">COPY MESSAGE</button><button class="exo" type="button"><svg class="ring" viewBox="0 0 44 44" aria-hidden="true"><circle class="bg" cx="22" cy="22" r="17"/><circle class="fg" cx="22" cy="22" r="17"/></svg><span class="t">HOLD TO EXORCISE</span></button></div>
+          <div class="foot"><span class="nla">NOT LEGAL ADVICE</span><span class="nav"><button class="prev" type="button"><svg viewBox="0 0 10 12" width="9" height="11" aria-hidden="true"><path d="M9 1L1 6l8 5z" fill="currentColor"/></svg> PREV GHOST</button><button class="next" type="button">NEXT GHOST <svg viewBox="0 0 10 12" width="9" height="11" aria-hidden="true"><path d="M1 1l8 5-8 5z" fill="currentColor"/></svg></button></span></div>
+        </div>
+      </div>
+    </div>
+  </div></aside>
+</main>
+<svg id="frame" aria-hidden="true"></svg>
+
+<div id="report" hidden role="dialog" aria-modal="true" aria-labelledby="repTitle">
+  <div class="sheet">
+    <button class="x" type="button" aria-label="Close the report"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" stroke="#16110f" stroke-width="3.4" stroke-linecap="round"/></svg></button>
+    <h2 id="repTitle" class="ttl"></h2>
+    <div class="score"><div class="num"></div><div class="lbl"></div></div>
+    <div class="counter"></div>
+    <div class="cast"></div>
+    <p class="how">The haunting index comes from a fixed formula: the number of ghosts found and how strong each one is. It is not a legal rating.</p>
+    <div class="btns">
+      <button class="b copyall" type="button">COPY ALL MESSAGES</button>
+      <button class="b back" type="button">BACK TO THE CONTRACT</button>
+      <a class="b other" href="paste.html">SCAN ANOTHER CONTRACT</a>
+    </div>
+    <p class="nla"><b>NOT LEGAL ADVICE.</b> A clause with no ghost is not automatically safe. Read every line before you sign.</p>
+  </div>
+</div>
+
+<script src="js/core.js"></script>
+<script src="js/data/lease.js"></script>
+<script src="js/store.js"></script>
+<script src="js/lib.js"></script>
+<script src="js/souls/silenced.js"></script>
+<script src="js/souls/chained.js"></script>
+<script src="js/souls/wronged-kit.js"></script>
+<script src="js/souls/drained.js"></script>
+<script src="js/souls/crushed.js"></script>
+<script src="js/souls/rewritten.js"></script>
+<script src="js/souls/taken.js"></script>
+<script src="js/souls/fogged.js"></script>
+<script src="js/souls/runout.js"></script>
+<script src="js/souls.js"></script>
+<script src="js/contract.js"></script>
+</body></html>

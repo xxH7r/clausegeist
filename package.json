@@ -1,0 +1,15 @@
+{
+  "name": "clausegeist",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Find the ghosts in your fine print. A contract reader where every clause that works against you comes back as a wronged soul.",
+  "license": "MIT",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "test": "node --test tests/*.test.js"
+  },
+  "engines": { "node": ">=20" },
+  "devDependencies": {
+    "fast-check": "^3.23.2"
+  }
+}

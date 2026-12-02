@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><title>Ghost concepts</title>
+<link href="https://fonts.googleapis.com/css2?family=VT323&family=Tinos:wght@400;700&display=block" rel="stylesheet">
+<style>
+  body { margin: 0; background: #0b0b0c; width: 1600px; height: 1076px; overflow: hidden; font-family: 'Microsoft YaHei', sans-serif; }
+  .grid { display: grid; grid-template-columns: 780px 780px; gap: 14px 14px; padding: 13px 13px; }
+  .cell .lab { height: 34px; color: #e8e8ea; font-size: 17px; line-height: 34px; }
+  .cell .lab b { color: #ff3b47; margin-right: 8px; font-family: 'Inter', sans-serif; }
+  .cell .lab span { color: #8d8d93; font-size: 14px; margin-left: 8px; }
+  canvas { display: block; }
+</style></head>
+<body><div class="grid">
+  <div class="cell" id="c1"><div class="lab"><b>1</b>条款变脸<span>整段字被挤开，挤出一张脸</span></div><canvas></canvas></div>
+  <div class="cell" id="c2"><div class="lab"><b>2</b>纸鬼<span>条款从纸上撕下来，变成一只鬼，原处留下黑洞</span></div><canvas></canvas></div>
+  <div class="cell" id="c3"><div class="lab"><b>3</b>纸后之眼<span>条款被撕开一道口子，后面有只眼睛盯着你</span></div><canvas></canvas></div>
+  <div class="cell" id="c4"><div class="lab"><b>4</b>墨迹鬼<span>条款渗出的墨汁聚成一团对称的墨迹怪</span></div><canvas></canvas></div>
+</div>
+<script src="../lease.js"></script><script src="common.js"></script><script src="a.js"></script><script src="b.js"></script>
+<script>
+  Promise.all(['16px Tinos', 'bold 16px Tinos', '26px VT323'].map(f => document.fonts.load(f))).then(() => {
+    [G1, G2, G3, G4].forEach((g, i) => { try { g(document.getElementById('c' + (i + 1))); } catch (e) { document.title = 'ERR ' + i + ' ' + e.message; console.error(e); } });
+  });
+</script>
+</body></html>

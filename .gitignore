@@ -1,0 +1,29 @@
+# secrets: never commit
+.env
+.env.*
+!.env.example
+.secrets/
+
+# local tooling and scratch
+node_modules/
+.vercel/
+mockups/_chrome_profile*/
+mockups/**/_chrome_profile*/
+tmp/
+*.log
+*.bak
+
+# third-party material (not ours to redistribute)
+mockups/ref/
+docs/official/
+
+# test screenshots (design sheets and samples are kept)
+mockups/**/shots/
+
+.vercel
+
+# the owner's personal working notes (kept on this computer only)
+handoff.md
+docs/fixes-review-zh.md
+docs/_check-fixes-zh.cjs
+

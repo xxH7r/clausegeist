@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Haunted Contract · Lights off (v1b mockup)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@400;700&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=block" rel="stylesheet">
+<link rel="stylesheet" href="dark/dark.css">
+</head><body>
+<header id="hd">
+  <div id="count" aria-live="polite"><div id="cnt"></div><div id="icons"></div></div>
+  <h1 id="mast" aria-label="Haunted Contract"></h1>
+  <a id="lights" href="lit.html" title="See the whole contract, fully lit"><span>LIGHTS ON</span></a>
+</header>
+<main id="stage" aria-label="Sample lease, lights off">
+  <canvas id="gl"></canvas>
+  <div id="fix" hidden></div>
+  <div id="none" hidden><b>THIS SCAN FOUND NO GHOSTS.</b><span>That doesn&rsquo;t mean this contract is safe. Read every line with the lights on.</span></div>
+  <div id="disc">NOT LEGAL ADVICE <i>·</i> SAMPLE LEASE <i>·</i> <span id="found">MORE MAY HIDE</span></div>
+  <svg id="frame" aria-hidden="true"></svg>
+</main>
+<canvas id="ui" aria-hidden="true"></canvas>
+<div id="err" hidden></div>
+<script src="../lease.js"></script>
+<script src="ghosts.js"></script>
+<script src="tune.js" data-sliders="1"></script>
+<script src="dark/lib.js"></script>
+<script src="dark/paper.js"></script>
+<script src="dark/eyeov.js"></script>
+<script src="dark/gl.js"></script>
+<script src="dark/ui.js"></script>
+<script src="dark/fix.js"></script>
+<script src="dark/main.js"></script>
+</body></html>

@@ -1,0 +1,1 @@
+[{"size":[390,844]},{"wait":4500,"shot":"home"},{"eval":"window.scrollTo(0,400); 's'"},{"wait":300,"shot":"home-down"}]

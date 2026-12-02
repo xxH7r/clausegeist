@@ -1,0 +1,8 @@
+[
+ {
+  "eval": "new Promise(r => { const t = () => (document.title.startsWith('done') || document.title.startsWith('ERR')) ? r(document.title) : setTimeout(t, 100); t(); })"
+ },
+ {
+  "shot": "0-overview"
+ }
+]

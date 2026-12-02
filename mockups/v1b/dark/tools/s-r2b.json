@@ -1,0 +1,23 @@
+[
+  { "note": "zero ghosts found" },
+  { "wait": 2600 },
+  { "move": [600, 450] },
+  { "wait": 600, "shot": "zero" },
+  { "eval": "JSON.stringify({cnt: document.getElementById('cnt').textContent, none: !document.getElementById('none').hidden, disc: document.getElementById('disc').textContent, active: !!__dark.active})" },
+  { "note": "three ghosts found" },
+  { "eval": "HC.setTestCount(3), 'switch to 3'" },
+  { "wait": 2800 },
+  { "move": [110, 480] },
+  { "wait": 700, "shot": "three" },
+  { "eval": "JSON.stringify({cnt: document.getElementById('cnt').textContent, ghosts: HC.ghosts.map(g => g.n), none: !document.getElementById('none').hidden})" },
+  { "note": "back to 9, the panel bar opened by hover" },
+  { "eval": "HC.setTestCount(9), 'switch to 9'" },
+  { "wait": 2800 },
+  { "move": [100, 853] },
+  { "wait": 400, "shot": "tune-hover" },
+  { "move": [700, 450] },
+  { "wait": 400, "shot": "tune-closed" },
+  { "note": "a long caption at this size: clause 5" },
+  { "moveEval": "__dark.where('5').quote" },
+  { "wait": 1600, "shot": "c5" }
+]

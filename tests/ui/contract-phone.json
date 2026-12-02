@@ -1,0 +1,6 @@
+[{"size":[390,844]},{"wait":5500},
+ {"eval":"HC.caught.clear(); LIT.refresh(); JSON.stringify(LIT.state().mobile)"},
+ {"wait":300,"shot":"ready"},
+ {"clickSel":".mk[data-n=\"1\"]"},{"wait":1500,"shot":"open-1"},
+ {"eval":"document.getElementById('col').scrollTop=999; 'down'"},{"wait":300,"shot":"open-1-down"},
+ {"eval":"HC.ghosts.forEach(g=>HC.caught.add(g.n)); LIT.refresh(); LIT.report(); 'r'"},{"wait":1400,"shot":"report"}]

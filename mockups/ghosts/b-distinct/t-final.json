@@ -1,0 +1,95 @@
+[
+ {
+  "eval": "new Promise(r => { const t = () => (document.title.startsWith('done') || document.title.startsWith('ERR')) ? r(document.title) : setTimeout(t, 100); t(); })"
+ },
+ {
+  "eval": "JSON.stringify((window.READ || []).map(r => r.panel + ' ' + r.changed + '/' + r.total + (r.hit.length ? ' ' + r.hit.join(',') : '')))"
+ },
+ {
+  "shot": "1-lock"
+ },
+ {
+  "nav": "file:///G:/Kiroween2026/mockups/ghosts/b-distinct/sheet.html?s=money"
+ },
+ {
+  "eval": "new Promise(r => { const t = () => (document.title.startsWith('done') || document.title.startsWith('ERR')) ? r(document.title) : setTimeout(t, 100); t(); })"
+ },
+ {
+  "eval": "JSON.stringify((window.READ || []).map(r => r.panel + ' ' + r.changed + '/' + r.total + (r.hit.length ? ' ' + r.hit.join(',') : '')))"
+ },
+ {
+  "shot": "2-money"
+ },
+ {
+  "nav": "file:///G:/Kiroween2026/mockups/ghosts/b-distinct/sheet.html?s=rules"
+ },
+ {
+  "eval": "new Promise(r => { const t = () => (document.title.startsWith('done') || document.title.startsWith('ERR')) ? r(document.title) : setTimeout(t, 100); t(); })"
+ },
+ {
+  "eval": "JSON.stringify((window.READ || []).map(r => r.panel + ' ' + r.changed + '/' + r.total + (r.hit.length ? ' ' + r.hit.join(',') : '')))"
+ },
+ {
+  "shot": "3-rules"
+ },
+ {
+  "nav": "file:///G:/Kiroween2026/mockups/ghosts/b-distinct/sheet.html?s=risk"
+ },
+ {
+  "eval": "new Promise(r => { const t = () => (document.title.startsWith('done') || document.title.startsWith('ERR')) ? r(document.title) : setTimeout(t, 100); t(); })"
+ },
+ {
+  "eval": "JSON.stringify((window.READ || []).map(r => r.panel + ' ' + r.changed + '/' + r.total + (r.hit.length ? ' ' + r.hit.join(',') : '')))"
+ },
+ {
+  "shot": "4-risk"
+ },
+ {
+  "nav": "file:///G:/Kiroween2026/mockups/ghosts/b-distinct/sheet.html?s=rights"
+ },
+ {
+  "eval": "new Promise(r => { const t = () => (document.title.startsWith('done') || document.title.startsWith('ERR')) ? r(document.title) : setTimeout(t, 100); t(); })"
+ },
+ {
+  "eval": "JSON.stringify((window.READ || []).map(r => r.panel + ' ' + r.changed + '/' + r.total + (r.hit.length ? ' ' + r.hit.join(',') : '')))"
+ },
+ {
+  "shot": "5-rights"
+ },
+ {
+  "nav": "file:///G:/Kiroween2026/mockups/ghosts/b-distinct/sheet.html?s=dispute"
+ },
+ {
+  "eval": "new Promise(r => { const t = () => (document.title.startsWith('done') || document.title.startsWith('ERR')) ? r(document.title) : setTimeout(t, 100); t(); })"
+ },
+ {
+  "eval": "JSON.stringify((window.READ || []).map(r => r.panel + ' ' + r.changed + '/' + r.total + (r.hit.length ? ' ' + r.hit.join(',') : '')))"
+ },
+ {
+  "shot": "6-dispute"
+ },
+ {
+  "nav": "file:///G:/Kiroween2026/mockups/ghosts/b-distinct/sheet.html?s=deadline"
+ },
+ {
+  "eval": "new Promise(r => { const t = () => (document.title.startsWith('done') || document.title.startsWith('ERR')) ? r(document.title) : setTimeout(t, 100); t(); })"
+ },
+ {
+  "eval": "JSON.stringify((window.READ || []).map(r => r.panel + ' ' + r.changed + '/' + r.total + (r.hit.length ? ' ' + r.hit.join(',') : '')))"
+ },
+ {
+  "shot": "7-deadline"
+ },
+ {
+  "nav": "file:///G:/Kiroween2026/mockups/ghosts/b-distinct/sheet.html?s=vague"
+ },
+ {
+  "eval": "new Promise(r => { const t = () => (document.title.startsWith('done') || document.title.startsWith('ERR')) ? r(document.title) : setTimeout(t, 100); t(); })"
+ },
+ {
+  "eval": "JSON.stringify((window.READ || []).map(r => r.panel + ' ' + r.changed + '/' + r.total + (r.hit.length ? ' ' + r.hit.join(',') : '')))"
+ },
+ {
+  "shot": "8-vague"
+ }
+]

@@ -1,0 +1,33 @@
+# Kiro usage log
+
+Raw notes for the "How we used Kiro" write-up. Newest at the bottom.
+
+## 2026-11-15
+- Kiro CLI: reviewed the idea, settled product mechanics, and built throwaway visual mockups (mockups/) over several review rounds.
+- MCP (chrome-devtools, attached to the owner's own Chrome): studied a WebGL reference site that headless Chrome could not render, and read the hackathon's official page and rules, which block plain web fetches.
+- Steering: wrote the agreed product, design and project rules into .kiro/steering (product.md, design.md, project.md).
+- Workflow with parallel agents: run wf_b741ac02aca50a3f ("mockups-desk-and-shadow-directions", plan "haunted-contract-mockups-ab"). Two wf-coder agents ran at the same time, each building one visual direction (late-night desk, shadow theatre) as a static sample, so the owner could compare them side by side.
+- Result: both agents finished in parallel (desk.png with a three.js 3D scene; shadow.png with canvas/SVG). Each agent rendered, inspected its own screenshot and fixed layout problems over several rounds before reporting.
+- Work records: the owner asked to keep each workflow run's reports in .kiro/workflow-runs/<date>-<label>/ (first record written for the desk/shadow run).
+- Workflow run wf_43ef0b1d3483ca86 ("mockups-v1b-interactive-dark-and-lit"), effort xhigh: shared ghost data first, then two agents in parallel building interactive lights-off and lights-on prototype pages in the chosen v1b comic look. Each agent tests its page by driving Chrome over CDP and writes its own report into .kiro/workflow-runs/2026-11-15-v1b-interactive-mockups/.
+- Result of wf_43ef0b1d3483ca86: ghosts step first, then the two page agents in parallel; all three wrote their own reports into .kiro/workflow-runs/2026-11-15-v1b-interactive-mockups/. Agents extended a copy of our CDP driver (press-and-hold, smooth mouse paths, element clicks, console capture) to test interactions; the dark page was timed on the real GPU. Mid-run, the orchestrator sent both page agents a correction (hide Chrome restore/translate bubbles) without stopping them.
+
+## 2026-11-16
+- Kiro CLI, single agent (the owner judged the round too small for a workflow): second round on the v1b mockups from the owner's feedback. Smaller beam, a softer flash when a ghost is found, the section 4 eye moved into the margin so no clause text moves, the ink curtain kept for the first catch only, one counter wording on both pages, lights-on highlights reduced to thin underlines, the ghost list panel removed.
+- Added an owner-only test panel (mockups/v1b/tune.js): sliders for darkness, beam size and hold time so the owner can tune by feel instead of naming numbers, and a switch that pretends the scan found 0, 3 or 9 ghosts to check every screen for any count.
+- Testing: both pages driven over CDP in headless Chrome (real mouse moves, press-and-hold, slider input events, count switching) at 1440x900 and 1280x800, with console capture; no page errors.
+- Steering: the owner's decisions of the day recorded in .kiro/steering/design.md as they were made.
+- docs/fixes-review-zh.md: a Chinese-English copy of the 9 draft fixes for the owner's legal review, checked line by line against ghosts.js by a script (docs/_check-fixes-zh.cjs).
+- Workflow run wf_7f7cb2ddfc97ddca ("ghost-species-sheets", plan "ghost-species-setting-sheets"), effort xhigh: three wf-coder agents in parallel, each designing one direction for the 8 ghost species (one species per trap type) as character sheets in mockups/ghosts/. Each writes its own report into .kiro/workflow-runs/2026-11-16-ghost-species/.
+- Mid-run course correction: the owner dropped the flashlight and the lights-off page while the agents were working. The orchestrator messaged all three running agent sessions (design for the readable lit page only, inside the margin-marker box) without stopping the run.
+- Steering: product.md and design.md rewritten the same hour to record the drop (one readable view, no beam on mobile), so later agents read the new rule instead of the old one.
+- Result of wf_7f7cb2ddfc97ddca: all three directions finished in parallel (A eye family, B eight distinct, C green-eye family), 9-10 PNG sheets each, every sheet on the lit page after the correction. Agent B built an in-code readability check (counts changed pixels inside the flagged clause's letter boxes before and after drawing a ghost; 0 in all 48 panels) and fixed the 6 panels that failed it at first. Each agent ran its own headless Chrome on its own port and profile so the three never collided.
+- MCP (chrome-devtools, owner's own Chrome): saved the hackathon's official pages verbatim into docs/official/ (overview, official rules, FAQs, schedule, resources, the three official updates). Devpost blocks plain fetches with 403, so the text was read from the rendered pages and written to Markdown with source and date headers.
+- Kiro CLI, single agent: after the owner judged the three species sets not scary enough, discussed a new premise for the ghosts (wronged souls: people who signed the clause before) and drew one quick sample in hand-written SVG (mockups/ghosts/d-wronged/, THE SILENCED: mouth sewn shut, needle = his own pen nib, lit from below by the contract), rendered with headless Chrome on a fixed profile.
+
+## 2026-11-26 / 2026-11-27
+- Kiro CLI, single agent (the owner asked for each ghost to be drawn by the main agent, one at a time, no sub-agents): drew the remaining seven wronged-soul species in hand-written SVG (mockups/ghosts/d-wronged/), with a shared parts file (wronged-kit.js) and one sample-sheet page for all of them (sheet-d.html?g=<name>). Every sheet was rendered in headless Chrome and checked by eye at margin size; a line-up page shows all eight at actual size.
+- Put the eight portraits into the interactive lights-on page (mockups/v1b/lit.html, new lit/souls.js), tested over CDP with a JSON step file (lit/tools/souls.json: rest, open, exorcise states); fixed one console error the test caught.
+- Product name: searched the web for clashes, checked the domain over RDAP (Verisign) and the GitHub/Vercel names before the owner picked Clausegeist; recorded in steering (product.md).
+- Home page: built the first layout sample (mockups/home/a.html, a 1950s comic cover with the eight souls rising out of the sample lease) and copied the CDP driver to its own port (9336) to screenshot the opening animation, hover states and three cast sizes. After the owner said it was crowded, added test-panel switches (8 / 3 / 1 ghosts, caption on/off) so he can compare by seeing.
+- Steering: design.md and product.md updated as each decision was made; handoff.md rewritten at the end of the day.

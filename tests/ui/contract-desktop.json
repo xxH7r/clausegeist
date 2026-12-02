@@ -1,0 +1,8 @@
+[{"wait":900,"shot":"scan"},{"wait":4200},
+ {"eval":"HC.caught.clear(); LIT.refresh(); JSON.stringify(LIT.state())"},
+ {"move":[1300,860]},{"wait":300,"shot":"ready"},
+ {"clickSel":".mk[data-n=\"1\"]"},{"wait":1800,"shot":"open-1"},
+ {"eval":"const b=document.querySelector('.exo').getBoundingClientRect(); JSON.stringify([Math.round(b.left+b.width/2), Math.round(b.top+b.height/2)])"},
+ {"eval":"LIT.exorcise('1'); 'x'"},{"wait":400,"shot":"exorcise-1"},{"wait":1300,"shot":"after-1"},
+ {"eval":"HC.ghosts.forEach(g=>HC.caught.add(g.n)); LIT.refresh(); LIT.report(); 'r'"},{"wait":1400,"shot":"report"},
+ {"eval":"document.querySelector('#report .sheet').scrollTop=999; 'down'"},{"wait":300,"shot":"report-bottom"}]

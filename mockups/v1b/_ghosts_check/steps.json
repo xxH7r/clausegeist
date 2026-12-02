@@ -1,0 +1,12 @@
+[
+  { "wait": 1200, "eval": "JSON.stringify({ page: 'A', errs: __errs, total: HC.total, says4: HC.byN('4').says, before: HC.caught.list() })" },
+  { "eval": "HC.caught.clear(); HC.caught.add('9'); HC.caught.add('4'); JSON.stringify(HC.caught.list())" },
+  { "shot": true },
+  { "eval": "location.href = 'b.html'; 'navigating'" },
+  { "wait": 1200, "eval": "JSON.stringify({ page: location.pathname.split('/').pop(), errs: __errs, list: HC.caught.list(), raw: sessionStorage.getItem(HC.caught.KEY) })" },
+  { "eval": "location.reload(); 'reloading'" },
+  { "wait": 1200, "eval": "JSON.stringify({ afterReload: HC.caught.list() })" },
+  { "eval": "history.back(); 'back'" },
+  { "wait": 1200, "eval": "JSON.stringify({ page: location.pathname.split('/').pop(), list: HC.caught.list() })" },
+  { "eval": "HC.caught.clear(); JSON.stringify({ cleared: HC.caught.list(), raw: sessionStorage.getItem(HC.caught.KEY) })" }
+]

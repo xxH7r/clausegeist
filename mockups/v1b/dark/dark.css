@@ -1,0 +1,71 @@
+html, body { margin: 0; height: 100%; overflow: hidden; background: #fbf3dc; color: #16110f; }
+body { font-family: 'Comic Neue', cursive; -webkit-font-smoothing: antialiased; user-select: none; }
+
+/* ---- header: counter, masthead, LIGHTS ON ---- */
+#hd { position: absolute; left: 0; right: 0; top: 0; height: 100px; }
+#count { position: absolute; left: 34px; top: 18px; }
+#cnt { font: 25px/1 Bangers, cursive; letter-spacing: .035em; white-space: nowrap; }
+#cnt b { display: inline-block; font-weight: 400; color: #cf2430; transform-origin: 50% 60%; }
+#cnt i { font-style: normal; margin: 0 3px; }
+#cnt b.bump { animation: bump .55s cubic-bezier(.3, 1.8, .5, 1); }
+#icons { display: flex; gap: 5px; margin-top: 9px; }
+#icons svg { width: 20px; height: 22px; overflow: visible; }
+#icons svg.pop { animation: pop .6s cubic-bezier(.3, 1.9, .5, 1); }
+@keyframes bump { 0% { transform: scale(1); } 35% { transform: scale(1.55) rotate(-6deg); color: #cf2430; } 100% { transform: scale(1); } }
+@keyframes pop { 0% { transform: scale(.4) rotate(-20deg); } 60% { transform: scale(1.5) rotate(8deg); } 100% { transform: none; } }
+#mast { position: absolute; left: 50%; top: 8px; transform: translateX(-50%); margin: 0; line-height: 0; }
+#mast svg { display: block; overflow: visible; }
+#lights { position: absolute; right: 30px; top: 25px; width: 190px; height: 52px; display: block; text-decoration: none; color: #16110f; cursor: pointer; }
+#lights svg { position: absolute; inset: 0; overflow: visible; transition: transform .12s; }
+#lights span { position: absolute; left: 0; right: 0; top: 13px; text-align: center; font: 25px Bangers, cursive; letter-spacing: .05em; transition: transform .12s; pointer-events: none; }
+#lights:hover svg, #lights:hover span { transform: translate(-2px, -2px); }
+#lights:active svg, #lights:active span { transform: translate(2px, 2px); }
+#lights:focus-visible { outline: 3px dashed #cf2430; outline-offset: 6px; }
+
+/* ---- the comic panel ---- */
+#stage { position: absolute; left: 22px; right: 22px; top: 100px; bottom: 22px; cursor: none; }
+#stage.pointer { cursor: default; }
+#gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; background: #110923; }
+#frame { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+#disc { position: absolute; right: 26px; bottom: 16px; text-align: right; font: 700 13px 'Comic Neue', cursive; letter-spacing: .06em; color: #fbf3dc; pointer-events: none;
+  background: #16110f; padding: 5px 10px 4px; box-shadow: 3px 3px 0 #5a2f8c; transform: rotate(-.4deg); }
+#disc i { font-style: normal; opacity: .55; margin: 0 4px; }
+/* zero ghosts found: say so, and say it is not a clean bill of health */
+#none { position: absolute; right: 44px; top: 40px; width: 360px; z-index: 2; padding: 16px 20px 15px; background: #f8d33a; color: #16110f;
+  border: 4px solid #16110f; box-shadow: 6px 6px 0 #16110f; transform: rotate(-1.2deg); pointer-events: none; }
+#none[hidden] { display: none; }
+#none b { display: block; font: 400 29px/1.05 Bangers, cursive; letter-spacing: .04em; }
+#none span { display: block; margin-top: 8px; font: 700 17px/1.32 'Comic Neue', cursive; }
+#ui { position: fixed; left: 0; top: 0; pointer-events: none; z-index: 5; }
+#err { position: fixed; left: 50%; top: 45%; transform: translateX(-50%); background: #f8d33a; border: 4px solid #16110f; padding: 18px 24px; font: 700 18px 'Comic Neue', cursive; z-index: 9; }
+
+/* ---- fix card (the exorcise result) ---- */
+#fix { position: absolute; width: 470px; z-index: 3; cursor: default; user-select: text; }
+#fix[hidden] { display: none; }
+#fix.popin { animation: popin .38s cubic-bezier(.3, 1.6, .5, 1); transform-origin: 20% 50%; }
+@keyframes popin { 0% { transform: scale(.6) rotate(-2deg); opacity: 0; } 100% { transform: none; opacity: 1; } }
+#fix .plate { position: absolute; inset: 0; overflow: visible; pointer-events: none; z-index: -1; }
+#fix .in { position: relative; box-sizing: border-box; padding: 0 26px 18px 30px; max-height: calc(100vh - 190px); overflow: auto; scrollbar-width: thin; }
+#fix.compact h3 { margin: 10px 0 4px; font-size: 18px; }
+#fix.compact p { font-size: 15px; line-height: 1.32; }
+#fix.compact .clause { font-size: 13.5px; line-height: 1.42; padding: 8px 12px 9px; }
+#fix.compact .msg { font-size: 14.5px; }
+#fix.compact .top { padding: 12px 26px 9px 30px; }
+#fix.compact .top b { font-size: 30px; }
+#fix.compact .row { margin-top: 11px; }
+#fix .top { position: relative; margin: 0 -26px 0 -30px; padding: 16px 26px 12px 30px; }
+#fix .top b { display: block; font: 34px/1 Bangers, cursive; letter-spacing: .03em; }
+#fix .top small { display: block; margin-top: 6px; font: 700 14px 'Comic Neue', cursive; letter-spacing: .05em; }
+#fix h3 { margin: 15px 0 5px; font: 20px/1 Bangers, cursive; letter-spacing: .06em; color: #cf2430; }
+#fix p { margin: 0; font: 700 16.5px/1.38 'Comic Neue', cursive; }
+#fix .clause { position: relative; padding: 11px 14px 12px; font: 15px/1.5 'Libre Caslon Text', serif; background: #f3e7c9; border: 2.5px solid #16110f; border-radius: 2px 5px 3px 6px; box-shadow: 3px 3px 0 #5a2f8c; }
+#fix .msg { font-weight: 400; font-size: 16px; }
+#fix .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; }
+#fix button { position: relative; border: 0; background: none; padding: 0; cursor: pointer; font: 21px Bangers, cursive; letter-spacing: .05em; color: #16110f; }
+#fix button svg { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; z-index: -1; transition: transform .1s; }
+#fix button span { display: inline-block; padding: 10px 20px 8px; transition: transform .1s; }
+#fix button:hover svg, #fix button:hover span { transform: translate(-1.5px, -1.5px); }
+#fix button:active svg, #fix button:active span { transform: translate(1.5px, 1.5px); }
+#fix button:focus-visible { outline: 3px dashed #cf2430; outline-offset: 4px; }
+#fix .note { margin-top: 14px; font: 700 12px 'Comic Neue', cursive; letter-spacing: .05em; color: #5a2f8c; }
+#fix .x { position: absolute; right: 14px; top: 12px; z-index: 2; }

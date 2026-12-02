@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Haunted Contract · shadow theatre</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@600;700&family=IM+Fell+English:ital@0;1&family=EB+Garamond:ital,wght@0,400;0,600;0,700;1,400&display=block" rel="stylesheet">
+<style>
+  html, body { margin: 0; width: 1440px; height: 900px; overflow: hidden; background: #140b20; }
+  canvas { position: absolute; left: 0; top: 0; display: block; }
+  #front { pointer-events: none; }
+
+  /* ---------- the contract (front, mid layer) ---------- */
+  #paper { position: absolute; left: 0; top: 0; width: 600px; min-height: 1040px; box-sizing: border-box;
+    transform-origin: 0 0; padding: 40px 52px 0; background: #f4e8cf; color: #24150e;
+    font: 16px/1.5 'EB Garamond', serif; text-align: left;
+    box-shadow: 0 0 0 1px rgba(60, 30, 10, .25); }
+  #paper .pt { font: 600 25px/1.1 'EB Garamond', serif; text-align: center; letter-spacing: .01em; }
+  #paper .ps { font: 600 11.5px/1 'Cinzel', serif; text-align: center; letter-spacing: .16em; margin: 9px 0 0; color: #5a3b28; }
+  #paper .rule { height: 1px; background: #8a6a4e; margin: 16px 0 16px; opacity: .55; }
+  #paper p { margin: 0 0 9px; }
+  #paper .hd { font-weight: 700; font-variant: small-caps; letter-spacing: .03em; }
+  #paper .c4 .hd { color: #8e1a0a; }
+  #paper .trap { text-decoration: underline wavy rgba(160, 30, 10, .8); text-decoration-thickness: 1.2px; text-underline-offset: 3px; }
+  #paper #dollar { font-weight: 700; color: #9a1606; }
+  #pshade, #plight { position: absolute; left: 0; top: 0; pointer-events: none; }
+  #pshade { mix-blend-mode: multiply; }
+  #plight { mix-blend-mode: multiply; }
+
+  /* ---------- UI ---------- */
+  header { position: absolute; left: 0; top: 0; width: 1440px; height: 84px; }
+  .count { position: absolute; left: 40px; top: 31px; display: flex; align-items: center; gap: 16px;
+    font: 700 14px/1 'Cinzel', serif; letter-spacing: .2em; color: #f6b45e; }
+  .icons { display: flex; gap: 6px; }
+  .title { position: absolute; left: 0; right: 0; top: 22px; text-align: center;
+    font: 900 34px/1 'Cinzel Decorative', serif; letter-spacing: .07em; color: #ffb54f;
+    text-shadow: 0 0 22px rgba(255, 140, 40, .45), 0 2px 0 #2a0e05; }
+  .btn { position: absolute; right: 40px; top: 22px; display: flex; align-items: center; gap: 10px;
+    padding: 10px 20px 10px 15px; border: 1.5px solid #f2a54a; border-radius: 999px; background: rgba(18, 9, 26, .6);
+    font: 700 13px/1 'Cinzel', serif; letter-spacing: .2em; color: #ffc46e; }
+
+  #ghost { position: absolute; color: #0b0510; }
+  #ghost .gname { font: 900 46px/1 'Cinzel Decorative', serif; letter-spacing: .03em; }
+  #ghost .gtag { font: 700 13px/1 'Cinzel', serif; letter-spacing: .22em; color: #7a1206; margin: 12px 0 18px; }
+  #ghost .gline { font: italic 34px/1.14 'IM Fell English', serif; white-space: nowrap; }
+  #ghost .gline b { font: italic 600 35px/1 'EB Garamond', serif; font-variant-numeric: lining-nums; color: #8a1004; }
+  #ghost .gcheck { font: 700 12px/1 'Cinzel', serif; letter-spacing: .16em; margin-top: 18px; color: #1e0c0a; display: flex; align-items: center; gap: 8px; }
+
+  #badge { position: absolute; overflow: visible; }
+  .legal { position: absolute; right: 40px; bottom: 26px; font: 600 11px/1 'Cinzel', serif; letter-spacing: .2em; color: #b9a3d6; opacity: .8; }
+</style>
+</head><body>
+<canvas id="wall" width="1440" height="900"></canvas>
+<div id="paper"></div>
+<canvas id="front" width="1440" height="900"></canvas>
+
+<div id="ghost">
+  <div class="gname">THE LEECH</div>
+  <div class="gtag">§4 · MONEY FLOWING OUT · STRONG</div>
+  <div class="gline">Move out, and you’ll never see<br>your <b>$4,300</b> deposit again.</div>
+  <div class="gcheck"><svg width="13" height="10" viewBox="0 0 13 10"><path d="M1.5 5.2l3.4 3.3L11.6 1.5" fill="none" stroke="#1e0c0a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> FOUND WORD FOR WORD IN THE CONTRACT</div>
+</div>
+
+<header>
+  <div class="count"><span>GHOSTS 3 / 9</span><span class="icons" id="icons"></span></div>
+  <div class="title">HAUNTED CONTRACT</div>
+  <div class="btn"><svg width="16" height="20" viewBox="0 0 16 20"><path d="M8 1.5a5.6 5.6 0 0 0-3.4 10c.8.7 1.2 1.6 1.2 2.6h4.4c0-1 .4-1.9 1.2-2.6A5.6 5.6 0 0 0 8 1.5z" fill="none" stroke="#ffc46e" stroke-width="1.5"/><path d="M5.8 16.3h4.4M6.4 18.5h3.2" stroke="#ffc46e" stroke-width="1.5" stroke-linecap="round"/></svg>LIGHTS ON</div>
+</header>
+
+<svg id="badge" width="260" height="72" viewBox="0 0 260 72"></svg>
+<div class="legal">NOT LEGAL ADVICE</div>
+
+<script src="../lease.js"></script>
+<script src="shadow.js"></script>
+</body></html>

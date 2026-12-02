@@ -1,0 +1,4 @@
+[{ "nav": "?s=fog" }, { "shot": "fog-act", "clip": [1052, 240, 528, 180, 1.5] },
+ { "nav": "?s=leech" }, { "shot": "leech-act", "clip": [1052, 92, 528, 444, 1] },
+ { "nav": "?s=hand" }, { "shot": "hand-row", "clip": [512, 92, 1068, 444, 1] }, { "shot": "hand-done", "clip": [560, 548, 528, 440, 1] },
+ { "nav": "?s=hourglass" }, { "shot": "hg-enter", "clip": [512, 240, 528, 240, 1.5] }]

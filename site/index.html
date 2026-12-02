@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Clausegeist · Find the ghosts in your fine print</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Clausegeist turns your contract into a haunted house. Every clause that works against you comes back as a wronged soul that tells you what it really means, and what to ask for instead.">
+<meta property="og:title" content="Clausegeist · Find the ghosts in your fine print">
+<meta property="og:description" content="Every clause that works against you comes back as a wronged soul. Not legal advice.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@400;700&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=block" rel="stylesheet">
+<link rel="stylesheet" href="css/home.css">
+</head><body>
+<!-- Home page: a 1950s horror-comic cover. Designed at 1440x900 and scaled to fit the window (a portrait layout on phones). -->
+<div id="stage">
+
+  <main id="panel">
+    <div class="wall"></div><div class="glow"></div>
+    <div id="shadow"></div>
+    <div id="paper"><div class="pg"></div></div>
+    <svg id="under" aria-hidden="true"></svg>
+    <div id="ghosts"></div>
+    <svg id="over" aria-hidden="true"></svg>
+
+    <div id="cap" class="box">
+      <p>Paste in a contract. Every clause that works against you comes back as a wronged soul. Click one to see what that clause does to you, and what to ask for instead.</p>
+      <span class="zh">把合同贴进来。每一条对你不利的条款，都会变成一个冤魂回来。点开它，就能看到这条条款会怎样坑你，以及你该要求怎么改。</span>
+    </div>
+
+    <div id="bal">
+      <svg class="shape" aria-hidden="true"></svg>
+      <p>We all signed without reading.<br><b>Don’t be next!</b></p>
+      <span class="zh">我们都是没读就签了。<br>别成为下一个！</span>
+    </div>
+
+    <div id="cta">
+      <a class="btn main" href="contract.html"><span class="t">Try the sample lease <svg viewBox="0 0 12 14" width="14" height="16" aria-hidden="true"><path d="M1.5 1.5l9 5.5-9 5.5z" fill="currentColor" stroke="#16110f" stroke-width="1.6" stroke-linejoin="round"/></svg></span><span class="zh">试试示例租房合同</span></a>
+      <a class="btn own" href="paste.html"><span class="t">Use your own contract</span><span class="zh">用你自己的合同（粘贴文字）</span></a>
+      <div class="note">Paste your contract <i>·</i> used only for the scan, never stored<span class="zh">粘贴文字 · 只用来扫描，不会保存</span></div>
+    </div>
+  </main>
+  <svg id="frame" aria-hidden="true"></svg>
+
+  <div id="mast"><span class="zh">Clausegeist = clause（条款）+ geist（德语“鬼魂”）</span></div>
+  <div id="sub"><span class="t">Find the ghosts in your fine print.</span><span class="zh">找出合同小字里的鬼</span></div>
+
+  <div id="corner" class="box">
+    <div class="top">8 wronged souls</div>
+    <div class="pic"></div>
+    <div class="nm"></div>
+    <span class="zh"><b>8 种冤魂</b>，每种代表一类陷阱 · 现在这只：<em></em></span>
+  </div>
+
+  <div id="seal">
+    <svg viewBox="0 0 140 140" width="132" height="132" aria-hidden="true">
+      <defs><path id="ring" d="M70,70 m-49,0 a49,49 0 1,1 98,0 a49,49 0 1,1 -98,0"/></defs>
+      <circle cx="70" cy="70" r="64" fill="#fbf3dc" stroke="#cf2430" stroke-width="4"/>
+      <circle cx="70" cy="70" r="57" fill="none" stroke="#cf2430" stroke-width="1.6"/>
+      <circle cx="70" cy="70" r="38" fill="none" stroke="#cf2430" stroke-width="1.6"/>
+      <text font-family="Bangers" font-size="14.5" fill="#cf2430"><textPath href="#ring" startOffset="0" textLength="304" lengthAdjust="spacing">NOT LEGAL ADVICE ★ NOT LEGAL ADVICE ★</textPath></text>
+      <text x="70" y="64" text-anchor="middle" font-family="Bangers" font-size="17" letter-spacing="1" fill="#cf2430">READ</text>
+      <text x="70" y="82" text-anchor="middle" font-family="Bangers" font-size="17" letter-spacing="1" fill="#cf2430">EVERY LINE</text>
+    </svg>
+    <span class="zh">印章：不是法律意见 · 每一行都要自己读</span>
+  </div>
+
+</div>
+
+<!-- phones (portrait): the cover art is cropped to its middle at the top; the words and the two ways in follow at a readable size -->
+<section id="mob">
+  <div class="cap box"><p>Paste in a contract. Every clause that works against you comes back as a wronged soul. Tap one to see what that clause does to you, and what to ask for instead.</p></div>
+  <p class="said">&ldquo;We all signed without reading. <b>Don&rsquo;t be next!</b>&rdquo;</p>
+  <a class="btn main" href="contract.html"><span class="t">Try the sample lease <svg viewBox="0 0 12 14" width="14" height="16" aria-hidden="true"><path d="M1.5 1.5l9 5.5-9 5.5z" fill="currentColor" stroke="#16110f" stroke-width="1.6" stroke-linejoin="round"/></svg></span></a>
+  <a class="btn own" href="paste.html"><span class="t">Use your own contract</span></a>
+  <div class="note">Paste your contract <i>·</i> used only for the scan, never stored</div>
+  <p class="nla">Not legal advice <i>★</i> Read every line</p>
+</section>
+
+<script src="js/data/lease.js"></script>
+<script src="js/lib.js"></script>
+<script src="js/souls/silenced.js"></script>
+<script src="js/souls/chained.js"></script>
+<script src="js/souls/wronged-kit.js"></script>
+<script src="js/souls/drained.js"></script>
+<script src="js/souls/crushed.js"></script>
+<script src="js/souls/rewritten.js"></script>
+<script src="js/souls/taken.js"></script>
+<script src="js/souls/fogged.js"></script>
+<script src="js/souls/runout.js"></script>
+<script src="js/home.js"></script>
+</body></html>

@@ -1,0 +1,6 @@
+[{"wait":2500,"shot":"paste"},
+ {"clickSel":"#example"},{"wait":300},
+ {"clickSel":"#go"},{"wait":2500,"shot":"scanning"},{"wait":8000},
+ {"eval":"JSON.stringify(window.LIT ? LIT.state() : 'no LIT')"},
+ {"move":[1300,860]},{"wait":300,"shot":"mine-ready"},
+ {"clickSel":".mk[data-n=\"1\"]"},{"wait":1800,"shot":"mine-open-1"}]

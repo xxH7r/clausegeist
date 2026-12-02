@@ -1,0 +1,12 @@
+[
+  { "wait": 1800 },
+  { "move": [535, 643] },
+  { "wait": 1600 },
+  { "glide": [380, 650, 200] },
+  { "wait": 600, "shot": "left", "clip": [270, 540, 660, 190, 2] },
+  { "glide": [600, 590, 200] },
+  { "wait": 600, "shot": "up", "clip": [270, 540, 660, 190, 2] },
+  { "glide": [700, 690, 200] },
+  { "wait": 600, "shot": "downright", "clip": [270, 540, 660, 190, 2] },
+  { "eval": "JSON.stringify({look: __dark.lookU, eye: __dark.eyeU, tear: __dark.tearU})" }
+]

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Haunted Contract - horror comic colour sample</title>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@700&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=block" rel="stylesheet">
+<style>html,body{margin:0;background:#111;overflow:hidden}canvas{display:block}</style>
+</head><body><canvas id="c"></canvas>
+<script src="../lease.js"></script><script src="lib.js"></script><script src="eye.js"></script><script src="scene.js"></script><script src="ui.js"></script>
+<script>
+const fonts = ['72px Bangers', "bold 25px 'Comic Neue'", "17px 'Libre Caslon Text'", "bold 17px 'Libre Caslon Text'", "italic 15px 'Libre Caslon Text'"];
+Promise.all(fonts.map(f => document.fonts.load(f))).then(() => {
+  const W = 1440, H = 900, d = devicePixelRatio || 1, cv = document.getElementById('c');
+  cv.width = W * d; cv.height = H * d; cv.style.width = W + 'px'; cv.style.height = H + 'px';
+  const ctx = cv.getContext('2d'); ctx.scale(d, d);
+  const { C, rect, sstep, halftone, hatch, grain, rng } = L;
+
+  ctx.fillStyle = C.cream; ctx.fillRect(0, 0, W, H);
+  halftone(ctx, (x, y) => 0.12, '#eadab4', 7, 0.3, { x: 0, y: 0, w: W, h: H });
+  UI.header(ctx, W);
+
+  const P = { x: 22, y: 108, w: W - 44, h: H - 130 }, panel = rect(P.x, P.y, P.w, P.h, 5, 1);
+  ctx.save(); ctx.clip(panel);
+  ctx.fillStyle = C.violet; ctx.fillRect(P.x, P.y, P.w, P.h);
+  const pg = drawPaper(ctx, 650, 512, -0.055);
+  const [ex, ey] = pg.eye, LX = ex - 20, LY = ey - 30, nz = rng(77);
+  const bumps = [...Array(9)].map(() => [nz() * 6.28, 0.03 + nz() * 0.05, 2 + Math.floor(nz() * 5)]);
+  const dark = (x, y) => {
+    const a = Math.atan2(y - LY, x - LX); let q = Math.hypot((x - LX) / 440, (y - LY) / 330);
+    for (const [ph, amp, k] of bumps) q += Math.sin(a * k + ph) * amp * 0.35;
+    return sstep(0.66, 1.15, q);
+  };
+  ctx.globalCompositeOperation = 'multiply';
+  ctx.fillStyle = 'rgba(248,211,58,.38)'; ctx.beginPath(); ctx.ellipse(LX, LY, 480, 365, 0, 0, 7); ctx.fill();
+  halftone(ctx, (x, y) => dark(x, y), C.purple, 9, 0.26, P);
+  ctx.globalCompositeOperation = 'source-over';
+  hatch(ctx, dark, 0.785, 8, 3.3, P, 5, 0.4);
+  hatch(ctx, (x, y) => Math.max(0, (dark(x, y) - 0.55) / 0.45), -0.785, 9, 2.6, P, 6, 0.25);
+
+  UI.sfx(ctx, 'RRRIIIP!', pg.tearL[0] - 215, pg.tearL[1] - 70, 104, -0.2, C.orange, C.purple);
+  UI.balloon(ctx, 1090, 268, 245, 112, [ex + 70, ey - 70], [
+    [["MOVE OUT, AND YOU'LL", C.ink, "bold 30px 'Comic Neue'"]],
+    [['NEVER SEE YOUR ', C.ink, "bold 30px 'Comic Neue'"], ['$4,300', C.red, '38px Bangers']],
+    [['DEPOSIT AGAIN!', C.ink, "bold 30px 'Comic Neue'"]]
+  ]);
+  UI.caption(ctx, 52, 132);
+  UI.finePrint(ctx, 1020, 580);
+  UI.holdBadge(ctx, ex - 210, ey + 165);
+  UI.tag(ctx, 44, 832, 'NOT LEGAL ADVICE');
+  ctx.restore();
+  ctx.lineWidth = 7; ctx.strokeStyle = C.ink; ctx.stroke(panel);
+  grain(ctx, W, H, 3);
+  document.title = 'done';
+});
+</script>
+</body></html>

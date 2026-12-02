@@ -1,0 +1,1 @@
+[{"wait":4000},{"eval":"document.body.classList.remove(\"zh-on\")"},{"zoom":[20,8,170,200],"scale":2,"shot":"corner0"},{"wait":2500},{"zoom":[20,8,170,200],"scale":2,"shot":"corner1"},{"wait":2400},{"zoom":[20,8,170,200],"scale":2,"shot":"corner2"},{"shot":"full"}]

@@ -1,0 +1,12 @@
+[
+  { "wait": 2000 },
+  { "move": [300, 300] },
+  { "eval": "window.__ft = []; (function f(t){ window.__ft.push(t); if (window.__ft.length < 400) requestAnimationFrame(f); })(performance.now()); 'started'" },
+  { "glide": [900, 700, 700] },
+  { "glide": [400, 640, 500] },
+  { "glide": [560, 640, 300] },
+  { "wait": 1200 },
+  { "glide": [300, 200, 600] },
+  { "eval": "JSON.stringify(__dark.prof)" },
+  { "eval": "(() => { const a = window.__ft, d = a.slice(1).map((t, i) => [t - a[i], i]).sort((x, y) => x[0] - y[0]); return JSON.stringify({ frames: d.length, median: d[d.length >> 1][0].toFixed(2), p95: d[Math.floor(d.length * 0.95)][0].toFixed(2), worst: d.slice(-4).map(x => [x[0].toFixed(1), x[1]]), dpr: devicePixelRatio, gl: (() => { const g = document.createElement('canvas').getContext('webgl2'); const e = g.getExtension('WEBGL_debug_renderer_info'); return e ? g.getParameter(e.UNMASKED_RENDERER_WEBGL) : 'n/a'; })() }); })()" }
+]

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>v3b UV blacklight, flat (light texture)</title>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Space+Grotesk:wght@700&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=block" rel="stylesheet">
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style>
+</head><body><canvas id="c"></canvas>
+<script src="../lease.js"></script><script src="lib.js"></script><script src="eye.js"></script><script src="scene.js"></script><script src="ui2.js"></script><script src="render.js"></script>
+<script>
+// Same as v3, but the darkness is flat colour bands instead of hatching + dots, and no speckle finish.
+const NG = '#3dff8f', NP = '#ff4fd8', DEEP = '#0a0718';
+renderStyle({
+  C: { ink: '#110b26', text: '#f4efff', paper: '#d9d1f2', page: DEEP, pageDots: '#151033', sclera: '#e6fff7', balloon: '#160e36',
+       purple: '#1a1240', green: NG, iris2: '#00a85a', pink: NP, red: NP, lip: '#b3a3ea', yellow: NG, orange: '#ff8a1f', cream: '#cfc4ff' },
+  F: { display: 'Bungee', letter: "'Space Grotesk'" },
+  G: { misreg: [1.5, -1], glow: NP, stroke: NP },
+  roomFill: '#07050f', darkDots: [], grain: false,
+  flat: { light: '#ffffff', bands: [[0.06, '#a597e6'], [0.6, '#4d3d9e']] },
+  after(ctx, { pg, LX, LY, ex, ey }) {
+    ctx.globalCompositeOperation = 'screen';
+    const g = ctx.createRadialGradient(LX, LY, 0, LX, LY, 470);
+    g.addColorStop(0, 'rgba(138,92,255,.55)'); g.addColorStop(0.6, 'rgba(138,92,255,.22)'); g.addColorStop(1, 'rgba(138,92,255,0)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, 1440, 900);
+    const h = ctx.createRadialGradient(ex, ey, 40, ex, ey, 230);
+    h.addColorStop(0, 'rgba(61,255,143,.35)'); h.addColorStop(1, 'rgba(61,255,143,0)'); ctx.fillStyle = h; ctx.fillRect(0, 0, 1440, 900);
+    ctx.shadowColor = NG; ctx.shadowBlur = 22; ctx.strokeStyle = NG; ctx.lineWidth = 3.5; ctx.beginPath();
+    pg.tear.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.closePath(); ctx.stroke();
+    ctx.shadowColor = NP; ctx.strokeStyle = NP; ctx.lineWidth = 3; ctx.lineCap = 'round';
+    for (const y of [-34, -8, 18, 44]) for (const [a, b] of [[-328, -236], [236, 326]]) {
+      const [x1, y1] = pg.toScreen(a, y), [x2, y2] = pg.toScreen(b, y);
+      ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    }
+    ctx.shadowBlur = 0; ctx.globalCompositeOperation = 'source-over';
+  },
+  headInk: '#cfc4ff', discInk: '#cfc4ff', mastSize: 50, mastFill: NG, mastDrop: NP, mastDepth: 4, btnFill: '#160e36', btnInk: NG, btnText: 'UV LIGHT',
+  capFill: NG, capInk: DEEP, holdFill: NG, holdInk: DEEP, holdRing: NP, money: NG, frame: '#2b1f63',
+  sfx: { size: 64, fill: '#ff8a1f', drop: NP }
+});
+</script>
+</body></html>

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>kit test</title>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@400;700&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=block" rel="stylesheet">
+<style>html,body{margin:0;background:#2e1857}canvas{display:block}</style>
+</head><body><canvas id="c"></canvas>
+<script src="lib.js"></script><script src="kit.js"></script>
+<script>
+(async () => {
+  await Promise.all(['20px Bangers', '700 15px "Comic Neue"', '17px "Libre Caslon Text"'].map(f => document.fonts.load(f)));
+  const cv = document.getElementById('c'), W = 1200, H = 700, dpr = devicePixelRatio || 1;
+  cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + 'px'; cv.style.height = H + 'px';
+  const ctx = cv.getContext('2d'); ctx.scale(dpr, dpr);
+  const t0 = performance.now();
+  // a blob: rounded rect with rivets
+  const body = c => { c.beginPath(); c.roundRect(80, 200, 240, 190, 34); c.fill(); };
+  SH.blob(ctx, { x: 70, y: 190, w: 260, h: 210, shape: body, R: 24, hatch: 5,
+    pal: { hi: '#c9b8ee', base: '#8a72c2', shade: '#56409a', core: '#2c1a57', rim: '#2fb3a8' },
+    bump: c => { for (const [x, y] of [[104, 224], [296, 224], [104, 366], [296, 366]]) { c.beginPath(); c.arc(x, y, 8, 0, 7); c.fill(); } c.lineWidth = 3; c.beginPath(); c.moveTo(96, 250); c.lineTo(304, 250); c.stroke(); },
+    bumpAmt: 5, spec: 30 });
+  // shackle (stroked)
+  SH.blob(ctx, { x: 100, y: 40, w: 200, h: 190, shape: c => { c.lineWidth = 32; c.lineCap = 'butt'; c.beginPath(); c.moveTo(126, 210); c.lineTo(126, 140); c.arc(200, 140, 74, Math.PI, 0); c.lineTo(274, 210); c.stroke(); }, R: 16, hatch: 5,
+    pal: { hi: '#e6dcf7', base: '#a593d0', shade: '#6a55a8', core: '#34215f', rim: '#2fb3a8' }, spec: 40 });
+  SLIT.draw(ctx, 200, 292, { hw: 78, th: 30, bh: 25, seed: 3, eye: { R: 38, look: [-0.25, 0.1], pupil: 'keyhole', iris: ['#33b8ad', '#145f58'] }, lip: ['#c9b8ee', '#7a64ad'] });
+  // pupils row
+  const sp = [['keyhole', 'stripes', ['#33b8ad', '#145f58']], ['slot', 'coin', ['#f8d33a', '#a2760a', '#ffe680']], ['double', 'split', ['#a77ae0', '#4f2780', '#33b8ad', '#145f58']], ['weight', 'stripes', ['#4aa8e0', '#1b5686']],
+    ['aperture', 'blades', ['#f08aa0', '#a03c55']], ['vslit', 'stripes', ['#ec4752', '#7a1018']], ['hourglass', 'ring', ['#f28b22', '#94450a', '#f8d33a', '#a2760a']], ['none', 'milky', ['#b9a6e0', '#7d68ad']]];
+  sp.forEach(([pupil, style, iris], i) => SLIT.draw(ctx, 420 + (i % 4) * 190, 120 + Math.floor(i / 4) * 150, { hw: 72, th: 34, bh: 28, seed: 10 + i, eye: { R: 40, look: [0, 0], pupil, style, iris } }));
+  // small row (margin size)
+  sp.forEach(([pupil, style, iris], i) => SLIT.draw(ctx, 440 + i * 90, 420, { hw: 34, th: 15, bh: 12, seed: 20 + i, eye: { R: 19, look: [0, 0], pupil, style, iris } }));
+  sp.forEach(([pupil, style, iris], i) => SLIT.draw(ctx, 440 + i * 90, 480, { hw: 34, th: 15, bh: 12, seed: 30 + i, sewn: true }));
+  // text
+  const T = TXT.layout(ctx, { x: 420, y: 560, width: 600, head: '4. SECURITY DEPOSIT.', text: 'Tenant shall pay a Security Deposit of $4,300. Tenant agrees that the Security Deposit is non-refundable and shall be retained by Landlord.' });
+  ctx.fillStyle = '#f3e7c9'; ctx.fillRect(400, 530, 640, 100); TXT.draw(ctx, T, '#16110f'); TXT.underline(ctx, T, 'non-refundable', '#cf2430');
+  UI.word(ctx, 'CLANK!', 60, 520, 70, -0.08, '#f28b22', '#5a2f8c');
+  UI.callout(ctx, 200, 292, 60, 620, 'PUPIL: KEYHOLE', '瞳孔：锁孔形');
+  console.log('draw ms', Math.round(performance.now() - t0));
+  window.__done = true;
+})().catch(e => { console.error(e); window.__done = true; });
+</script>
+</body></html>

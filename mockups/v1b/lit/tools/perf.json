@@ -1,0 +1,7 @@
+[
+  { "wait": 2500 },
+  { "eval": "window.spin = (ms, label) => new Promise(res => { let n = 0; const t0 = performance.now(); (function f(t) { n++; const a = (t - t0) / 300; dispatchEvent(new PointerEvent('pointermove', { clientX: 720 + Math.cos(a) * 500, clientY: 480 + Math.sin(a) * 320 })); if (t - t0 < ms) requestAnimationFrame(f); else res(label + ' fps=' + Math.round(n / ((t - t0) / 1000)) + ' page JS per frame ' + JSON.stringify(LIT.perf())); })(t0); }); LIT.perf(); 'ok'" },
+  { "eval": "spin(2500, 'eyes following a circling pointer')" },
+  { "eval": "new Promise(r => { let n = 0; const t0 = performance.now(); (function f(t) { n++; if (t - t0 < 2000) requestAnimationFrame(f); else r('pointer still fps=' + Math.round(n / ((t - t0) / 1000))); })(t0); })" },
+  { "eval": "LIT.open('4'); new Promise(r => setTimeout(r, 1500)).then(() => spin(2500, 'card open, eyes following'))" }
+]

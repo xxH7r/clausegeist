@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>v2 risograph</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@700&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=block" rel="stylesheet">
+<style>html,body{margin:0;background:#111;overflow:hidden}canvas{display:block}</style>
+</head><body><canvas id="c"></canvas>
+<script src="../lease.js"></script><script src="lib.js"></script><script src="eye.js"></script><script src="scene.js"></script><script src="ui2.js"></script><script src="render.js"></script>
+<script>
+// Three riso inks only: fluorescent pink, medium blue, yellow. Everything overprints (multiply).
+const PINK = '#ff48b0', BLUE = '#0a5bb4', YEL = '#ffe800', PAPER = '#f3efe4';
+renderStyle({
+  C: { ink: BLUE, text: BLUE, paper: PAPER, page: PAPER, pageDots: '#f9d3e6', sclera: PAPER, balloon: PAPER, cream: PAPER,
+       purple: PINK, green: YEL, iris2: BLUE, pink: PINK, red: PINK, lip: YEL, yellow: YEL, orange: PINK },
+  F: { display: "'Archivo Black'", letter: "'Space Grotesk'" },
+  G: { misreg: [4.5, -3] },
+  roomFill: null, lightTint: 'rgba(255,232,0,.6)', lightSoft: true, darkDots: [[PINK, 9, 0.26, 1], [BLUE, 12, 1.1, 0.6]],
+  // darkness overprints (multiply); UI blocks are knock-outs, printed straight on bare paper
+  hatchInk: BLUE, hatchMode: 'multiply', uiMode: 'source-over',
+  headInk: BLUE, discInk: PAPER, mastSize: 52, mastW: 600, mastFill: YEL, mastDrop: PINK, mastDepth: 5, btnFill: PINK, btnInk: BLUE, btnText: 'LIGHTS ON',
+  capFill: YEL, capInk: BLUE, holdFill: YEL, holdInk: BLUE, holdRing: PINK, money: PINK, frame: BLUE,
+  sfx: { size: 64, fill: PINK, drop: YEL },
+  grain: false,
+  finish(ctx, W, H) {
+    const r = L.rng(9); ctx.globalCompositeOperation = 'multiply';
+    for (let i = 0; i < 26000; i++) { ctx.fillStyle = r() < 0.5 ? 'rgba(10,91,180,.10)' : 'rgba(255,72,176,.10)'; ctx.fillRect(r() * W, r() * H, 1.3, 1.3); }
+    ctx.globalCompositeOperation = 'source-over';
+    for (let i = 0; i < 9000; i++) { ctx.fillStyle = 'rgba(243,239,228,.55)'; ctx.fillRect(r() * W, r() * H, 1 + r(), 1 + r()); }
+  }
+});
+</script>
+</body></html>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Haunted Contract mock</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&display=block" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="panel.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="7" result="t"/>
+    <feDisplacementMap in="SourceGraphic" in2="t" scale="16" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</defs></svg>
+<div id="stage"></div>
+<script src="lease.js"></script>
+<script src="ghost.js"></script>
+<script src="desk.js"></script>
+<script src="mobile.js"></script>
+<script src="report.js"></script>
+<script src="live.js"></script>
+<script>
+  const q = new URLSearchParams(location.search);
+  const f = q.get('f') || '1';
+  document.fonts.ready.then(() => {
+    if (f === '1') Desk.frame1();
+    if (f === '2') Desk.frame2();
+    if (f === '3') Mobile.frame();
+    if (f === '4') Report.frame();
+    const test = q.get('test');
+    if (test) setTimeout(() => {
+      if (test === 'lights') document.querySelector('.btn').click();
+      if (test === 'catch') {
+        const b = document.querySelector('.clause[data-n="5"] .body').getBoundingClientRect();
+        dispatchEvent(new MouseEvent('mousemove', { clientX: b.left + b.width / 2, clientY: b.top + b.height / 2 }));
+        setTimeout(() => document.getElementById('stage').click(), 300);
+      }
+    }, 500);
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>B test</title>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@700&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=block" rel="stylesheet">
+<style>html,body{margin:0;background:#4b2a85}canvas{display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script src="../../comic/lib.js"></script><script src="kit.js"></script>
+<script src="sp-lock.js"></script><script src="sp-money.js"></script><script src="sp-rules.js"></script><script src="sp-risk.js"></script>
+<script src="sp-rights.js"></script><script src="sp-dispute.js"></script><script src="sp-deadline.js"></script><script src="sp-vague.js"></script>
+<script>
+// Art check page: ?s=lock draws one species big, in each pose, and at product sizes on cream paper.
+(async () => {
+  try {
+    await Promise.all(['40px Bangers', 'bold 16px "Comic Neue"', '17px "Libre Caslon Text"'].map(f => document.fonts.load(f)));
+    const key = (location.search.match(/s=(\w+)/) || [])[1] || 'lock', sp = SP[key];
+    const W = 1600, H = 900, d = devicePixelRatio, cv = document.getElementById('c');
+    cv.width = W * d; cv.height = H * d; cv.style.width = W + 'px'; cv.style.height = H + 'px';
+    const ctx = cv.getContext('2d'); ctx.scale(d, d);
+    ctx.fillStyle = '#4b2a85'; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = '#f6e8c4'; ctx.fillRect(700, 0, 900, H);
+    const at = (x, y, s, st) => { ctx.save(); ctx.translate(x, y); ctx.scale(s, s); sp.draw(ctx, st); ctx.restore(); };
+    at(340, 450, 2.4, { pose: 'idle' });
+    const poses = sp.poses || ['idle', 'perch', 'snap', 'remnant'];
+    poses.forEach((p, i) => { at(820 + i * 200, 220, 0.62, { pose: p }); K.txt(ctx, p, 780 + i * 200, 40, 'bold 14px "Comic Neue"'); });
+    poses.forEach((p, i) => { ctx.strokeStyle = 'rgba(0,0,0,.25)'; ctx.strokeRect(780 + i * 200, 480, 116, 94); ctx.save(); ctx.beginPath(); ctx.rect(780 + i * 200, 480, 116, 94); ctx.clip(); at(838 + i * 200, 527, sp.markS || 0.3, { pose: p, marker: true }); ctx.restore(); });
+    document.title = 'done';
+  } catch (e) { document.title = 'ERR ' + e.message; console.error(e.stack); }
+})();
+</script></body></html>

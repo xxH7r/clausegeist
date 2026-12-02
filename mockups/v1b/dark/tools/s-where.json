@@ -1,0 +1,5 @@
+[
+  { "wait": 1800 },
+  { "eval": "JSON.stringify(HC.ghosts.map(g => [g.n, __dark.where(g.n)]))" },
+  { "eval": "JSON.stringify({scrollMax: __dark.scrollMax, PW: __dark.PW})" }
+]

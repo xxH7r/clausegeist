@@ -1,0 +1,8 @@
+[{ "nav": "?s=leech" }, { "shot": "leech" },
+ { "nav": "?s=wraith" }, { "shot": "wraith" },
+ { "nav": "?s=squid" }, { "shot": "squid" },
+ { "nav": "?s=gargoyle" }, { "shot": "gargoyle" },
+ { "nav": "?s=hand" }, { "shot": "hand" },
+ { "nav": "?s=judge" }, { "shot": "judge" },
+ { "nav": "?s=hourglass" }, { "shot": "hourglass" },
+ { "nav": "?s=fog" }, { "shot": "fog" }]

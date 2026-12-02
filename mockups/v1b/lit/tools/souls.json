@@ -1,0 +1,13 @@
+[{"wait":3500},{"eval":"HC.caught.clear(); LIT.refresh(); JSON.stringify(LIT.state().markers.map(m=>[m.n,m.top]))"},
+ {"move":[1300,860]},{"wait":500,"shot":"rest"},
+ {"eval":"document.getElementById('scroller').scrollTop = 600; 'scrolled'"},{"wait":600,"shot":"rest-lower"},
+ {"hoverSel":".mk[data-n=\"8\"]"},{"wait":500,"shot":"hover-8"},
+ {"clickSel":".mk[data-n=\"8\"]"},{"wait":2300,"shot":"open-8"},
+ {"hoverSel":"#tune"},{"wait":400,"shot":"panel"},
+ {"clickSel":"#tune [data-x=\"cur\"]"},{"wait":600},{"move":[1300,860]},{"wait":500,"shot":"exorcised-8"},
+ {"key":"Escape"},{"wait":300},
+ {"hoverSel":"#tune"},{"clickSel":"#tune [data-x=\"all\"]"},{"move":[1300,860]},{"wait":500},
+ {"eval":"document.getElementById('scroller').scrollTop = 0; 'top'"},{"wait":500,"shot":"all-exorcised"},
+ {"hoverSel":"#tune"},{"clickSel":"#tune [data-x=\"none\"]"},{"move":[1300,860]},{"wait":400},
+ {"clickSel":".mk[data-n=\"4\"]"},{"wait":2300,"shot":"open-4"},
+ {"eval":"JSON.stringify(LIT.perf())"}]

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Haunted Contract · Lights on (v1b mockup)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@400;700&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=block" rel="stylesheet">
+<link rel="stylesheet" href="lit/lit.css">
+</head><body>
+<!-- Lights-on view: the whole sample lease, readable, with every flagged clause marked. Throwaway mockup, desktop only. -->
+<header id="hdr">
+  <div class="count">
+    <div class="found" id="found"></div>
+    <div class="row"><span class="icons" id="icons"></span></div>
+  </div>
+  <div class="mast" id="mast"><div class="sub">SAMPLE LEASE <i>&middot;</i> NOT LEGAL ADVICE</div></div>
+  <button id="off" type="button" aria-label="Lights off: go back to the dark view"><span class="lbl"><svg class="bulb" viewBox="0 0 20 26" aria-hidden="true">
+    <path class="glass" d="M10 1.5C5.2 1.5 2 5 2 9.2c0 3.1 1.7 4.9 3.2 6.6.9 1 1.3 2 1.3 3.2h7c0-1.2.4-2.2 1.3-3.2 1.5-1.7 3.2-3.5 3.2-6.6C18 5 14.8 1.5 10 1.5z" fill="#3a2a12" stroke="#f8d33a" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M7 21.2h6M7.6 24h4.8" stroke="#f8d33a" stroke-width="2" stroke-linecap="round"/>
+    <path d="M7.6 14.4l1.2-4.3 1.2 2.2 1.2-2.2 1.2 4.3" fill="none" stroke="#f8d33a" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/></svg>LIGHTS OFF</span></button>
+</header>
+
+<main id="panel">
+  <canvas id="room"></canvas>
+  <div id="scroller" tabindex="-1"><div id="sheet"></div><div class="endpad"></div></div>
+  <aside id="col"><div class="in">
+    <div id="intro"><div class="cap"><div class="lead"></div><div class="small"></div></div></div>
+    <div id="card" hidden>
+      <button class="x" type="button" aria-label="Close"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" stroke="#16110f" stroke-width="3.4" stroke-linecap="round"/></svg></button>
+      <div class="cap"><div class="nm"></div><div class="meta"></div><div class="ok"><svg viewBox="0 0 14 12" width="13" height="11" aria-hidden="true"><path d="M1.5 6.5l3.6 3.6L12.5 1.8" fill="none" stroke="#16110f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg> FOUND WORD FOR WORD IN THE CONTRACT</div></div>
+      <div class="bal"><p class="says"></p></div>
+      <div class="fix">
+        <div class="fh"><span class="t">THE EXORCISM</span><span class="draft"></span></div>
+        <div class="bd">
+          <div class="lb l-ask"></div><p class="ask"></p>
+          <div class="lb l-clause"></div><p class="clause"></p>
+          <div class="lb l-msg"></div>
+          <div class="msg"><p></p></div>
+          <div class="row"><button class="copy" type="button">COPY MESSAGE</button><span class="nav"><button class="prev" type="button"><svg viewBox="0 0 10 12" width="9" height="11" aria-hidden="true"><path d="M9 1L1 6l8 5z" fill="currentColor"/></svg> PREV GHOST</button><button class="next" type="button">NEXT GHOST <svg viewBox="0 0 10 12" width="9" height="11" aria-hidden="true"><path d="M1 1l8 5-8 5z" fill="currentColor"/></svg></button></span></div>
+          <div class="foot"><span class="nla">NOT LEGAL ADVICE</span></div>
+        </div>
+      </div>
+    </div>
+  </div></aside>
+</main>
+<svg id="frame" aria-hidden="true"></svg>
+<div id="blackout"></div>
+
+<script src="../lease.js"></script>
+<script src="ghosts.js"></script>
+<script src="tune.js" data-exorcise="1"></script>
+<script src="lit/lib.js"></script>
+<script src="../ghosts/d-wronged/silenced.js"></script>
+<script src="../ghosts/d-wronged/chained.js"></script>
+<script src="../ghosts/d-wronged/wronged-kit.js"></script>
+<script src="../ghosts/d-wronged/drained.js"></script>
+<script src="../ghosts/d-wronged/crushed.js"></script>
+<script src="../ghosts/d-wronged/rewritten.js"></script>
+<script src="../ghosts/d-wronged/taken.js"></script>
+<script src="../ghosts/d-wronged/fogged.js"></script>
+<script src="../ghosts/d-wronged/runout.js"></script>
+<script src="lit/souls.js"></script>
+<script src="lit/lit.js"></script>
+</body></html>

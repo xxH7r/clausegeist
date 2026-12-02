@@ -1,0 +1,150 @@
+﻿/* Haunted Contract, v1b lights-on page. Desktop mockup (designed at 1440x900). */
+:root {
+  --ink: #16110f; --paper: #f6e8c4; --cream: #fbf3dc; --violet: #3b1d63; --purple: #5a2f8c; --yellow: #f8d33a;
+  --red: #cf2430; --orange: #f28b22; --acid: #c6f04a; --balloon: #effbdc; --k: 1;
+  --body: 'Libre Caslon Text', Georgia, serif; --letter: 'Comic Neue', 'Comic Sans MS', sans-serif; --display: 'Bangers', Impact, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: var(--cream); color: var(--ink); }
+body { font-family: var(--letter); -webkit-font-smoothing: antialiased; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; }
+button:focus { outline: none; }
+button:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; border-radius: 4px; }
+svg.plate, svg.word { position: absolute; overflow: visible; pointer-events: none; }
+
+/* ---------- header ---------- */
+#hdr { position: absolute; left: 0; right: 0; top: 0; height: 100px; z-index: 20; }
+#hdr .count { position: absolute; left: 34px; top: 18px; }
+#hdr .found { font: 400 25px/1 var(--display); letter-spacing: .035em; white-space: nowrap; }
+#hdr .found b { font-weight: 400; color: var(--red); }
+#hdr .found i { font-style: normal; margin: 0 3px; }
+#hdr .row { display: flex; align-items: center; gap: 12px; margin-top: 7px; }
+#hdr .icons { display: flex; gap: 3px; }
+#hdr .icons button { width: 22px; height: 24px; display: block; transition: transform .15s; }
+#hdr .icons button:hover, #hdr .icons button.on { transform: translateY(-3px) rotate(-6deg); }
+#hdr .icons svg { width: 22px; height: 24px; display: block; overflow: visible; }
+#hdr .caught { font: 700 13px/1 var(--letter); letter-spacing: .07em; white-space: nowrap; }
+#hdr .mast { position: absolute; left: 50%; top: 2px; transform: translateX(-50%); width: 560px; height: 96px; }
+#hdr .mast svg.word { left: 50%; top: -9px; transform: translateX(-50%); }
+#hdr .mast .sub { position: absolute; left: 0; right: 0; top: 78px; text-align: center; font: 700 12.5px/1 var(--letter); letter-spacing: .2em; }
+#hdr .mast .sub i { font-style: normal; color: var(--red); }
+#off { position: absolute; right: 32px; top: 24px; width: 200px; height: 52px; z-index: 1; }
+/* the lights-off page was dropped (2026-11-16); its button is hidden, the code stays for the record */
+#off { display: none; }
+#off svg.plate { left: 0; top: 0; }
+#off .lbl { position: relative; display: flex; align-items: center; justify-content: center; gap: 10px; height: 100%;
+  font: 400 23px/1 var(--display); letter-spacing: .05em; color: var(--yellow); padding-top: 2px; }
+#off .bulb { width: 20px; height: 26px; overflow: visible; }
+#off { transition: transform .12s; }
+#off:hover { transform: translate(-1px, -2px) rotate(-1.5deg); }
+#off:active { transform: translate(2px, 2px); }
+#off:hover .bulb .glass { animation: flick .5s steps(1) infinite; }
+@keyframes flick { 0% { fill: #3a2a12; } 30% { fill: #f8d33a; } 45% { fill: #3a2a12; } 70% { fill: #fbe58a; } 85% { fill: #3a2a12; } }
+
+/* ---------- the panel (the room) ---------- */
+#panel { position: absolute; left: 22px; top: 100px; right: 22px; bottom: 22px; background: #4b2a85; overflow: hidden; }
+#room { position: absolute; left: 0; top: 0; pointer-events: none; z-index: 0; }
+#frame { position: absolute; left: 22px; top: 100px; overflow: visible; pointer-events: none; z-index: 15; }
+#scroller { position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden; scrollbar-width: none; z-index: 1; outline: none; }
+#scroller::-webkit-scrollbar { display: none; }
+#sheet { position: relative; margin-top: 34px; }
+#sheet > svg.bg { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; z-index: 0;
+  filter: drop-shadow(10px 14px 0 rgba(20, 8, 44, .55)) drop-shadow(0 26px 36px rgba(8, 2, 20, .45)); }
+#sheet > svg.marks { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; z-index: 1; }
+.endpad { height: 90px; }
+
+/* contract text: always crisp, real text */
+.doc { position: relative; z-index: 2; padding: 50px 120px 64px 60px; font: 400 17px/1.64 var(--body); color: var(--ink); }
+.doc h1 { margin: 0; text-align: center; font: 700 22px/1.2 var(--body); letter-spacing: .03em; text-transform: uppercase; white-space: nowrap; }
+.doc .sub { margin: 6px 0 0; text-align: center; font: italic 400 15px/1.4 var(--body); }
+.doc .sample { margin: 10px auto 26px; text-align: center; font: 700 11.5px/1 var(--letter); letter-spacing: .2em; text-transform: uppercase; color: #7b5a2c; }
+.doc .sample span { display: inline-block; padding: 5px 10px 4px; border: 2px solid currentColor; border-radius: 3px 5px 4px 6px; transform: rotate(-1deg); }
+.doc .cl { margin: 0 0 15px; hyphens: manual; }
+.doc .cl .h { font-weight: 700; letter-spacing: .01em; }
+.doc mark.q { background: none; color: inherit; cursor: pointer; }
+
+/* flagged quotes: a thin slime underline at rest (thicker on hover); only the open clause gets the filled acid pen */
+.marks .stripe { fill: none; stroke: #8fb52a; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: stroke-width .14s, stroke .14s; }
+.marks g.hot .stripe { stroke: #6f9418; stroke-width: 3.2; }
+.marks .pen { fill: none; stroke: var(--acid); stroke-linecap: round; }
+.marks .key { fill: none; stroke: var(--red); stroke-width: 2.3; stroke-linecap: round; }
+.marks .dripA { fill: var(--acid); }
+
+/* ---------- margin markers ---------- */
+.mk { position: absolute; z-index: 3; width: 116px; height: 94px; display: block; }
+.mk.hot { z-index: 5; }
+.mk canvas.eye { position: absolute; left: 0; top: 0; display: block; pointer-events: none; }
+/* the wronged-soul portrait (souls.js); its own strength label is hidden, the page's .tag shows strength or EXORCISED */
+.mk .soul { position: absolute; left: 0; top: 0; width: 116px; display: block; pointer-events: none; transition: transform .2s cubic-bezier(.2, 1.5, .4, 1), filter .2s; }
+.mk .soul svg text { display: none; }
+.mk.hot .soul { transform: scale(1.07) rotate(-1.5deg); }
+.mk.cur .soul { transform: scale(1.14) rotate(-2deg); filter: drop-shadow(0 0 7px rgba(198, 240, 74, .85)); }
+.mk .tag { position: absolute; left: 0; right: 0; top: 69px; text-align: center; font: 400 13px/1 var(--display); letter-spacing: .09em;
+  transition: opacity .15s, transform .15s; pointer-events: none; white-space: nowrap; }
+.mk .tag.s3 { color: var(--red); } .mk .tag.s2 { color: #b04a0e; } .mk .tag.s1 { color: var(--purple); } .mk .tag.done { color: #3d6b12; }
+.mk .nm { position: absolute; left: 50%; top: 66px; padding: 4px 8px 3px; white-space: nowrap; pointer-events: none;
+  font: 400 15px/1 var(--display); letter-spacing: .05em; color: var(--ink); background: var(--yellow); border: 2.5px solid var(--ink);
+  border-radius: 2px 4px 3px 5px; box-shadow: 3px 3px 0 var(--ink); transform: translate(-50%, 4px) rotate(-2.5deg) scale(.9); opacity: 0;
+  transition: opacity .14s, transform .18s cubic-bezier(.2, 1.6, .4, 1); }
+.mk.hot .nm { opacity: 1; transform: translate(-50%, 0) rotate(-2.5deg) scale(1); }
+.mk.hot .tag { opacity: 0; transform: translateY(4px); }
+.mk.cur .nm { opacity: 0; }
+.mk.cur .tag { opacity: 1; transform: translateY(5px); }
+
+/* ---------- right column: intro caption and the ghost card ---------- */
+#col { position: absolute; z-index: 4; top: 0; bottom: 0; overflow: visible; pointer-events: none; }
+#col .in { position: relative; padding: calc(26px * var(--k)) 0 calc(18px * var(--k)); }
+#col .in > * { pointer-events: auto; }
+.cap { position: relative; padding: calc(14px * var(--k)) 22px calc(13px * var(--k)); width: 90%; transform: rotate(-1.4deg); transform-origin: 30% 50%; }
+.cap > *:not(svg) { position: relative; }
+.cap .nm { font: 400 calc(38px * var(--k))/1 var(--display); letter-spacing: .03em; }
+.cap .meta { margin-top: calc(6px * var(--k)); font: 700 calc(15px * var(--k))/1.25 var(--letter); letter-spacing: .05em; text-transform: uppercase; }
+.cap .ok { margin-top: calc(3px * var(--k)); font: 700 calc(13px * var(--k))/1.25 var(--letter); letter-spacing: .05em; }
+.cap .stamp { position: absolute; right: 14px; top: 50%; padding: 5px 9px 3px; font: 400 18px/1 var(--display); letter-spacing: .08em; color: var(--red);
+  border: 3px solid var(--red); border-radius: 4px 7px 5px 6px; transform: translateY(-50%) rotate(-9deg); opacity: .88; }
+#intro .cap { width: 92%; }
+#intro .lead { font: 700 calc(19px * var(--k))/1.28 var(--letter); letter-spacing: .03em; text-transform: uppercase; }
+#intro .small { margin-top: calc(8px * var(--k)); font: 700 calc(13.5px * var(--k))/1.3 var(--letter); letter-spacing: .02em; }
+
+#card[hidden], #intro[hidden] { display: none; }
+#card .x { position: absolute; right: 2px; top: calc(16px * var(--k)); width: 38px; height: 38px; z-index: 3; border-radius: 50%; background: var(--yellow);
+  border: 3px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); display: flex; align-items: center; justify-content: center; transition: transform .12s; }
+#card .x:hover { transform: rotate(8deg) scale(1.06); }
+#card .x:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+
+.bal { position: relative; margin: calc(-10px * var(--k)) 0 0 0; z-index: 2; pointer-events: none !important; }
+.bal svg.plate { left: 0; top: 0; }
+.bal .says { position: relative; margin: 0 auto; font: 700 calc(22px * var(--k))/1.2 var(--letter); letter-spacing: .02em; text-transform: uppercase;
+  text-align: center; text-wrap: balance; }
+.bal .says b { font: 400 calc(29px * var(--k))/1 var(--display); letter-spacing: .03em; color: var(--red); }
+
+.fix { position: relative; margin-top: calc(8px * var(--k)); padding: 0 0 calc(10px * var(--k)); transform: rotate(.35deg); }
+.fix > *:not(svg) { position: relative; }
+.fix .fh { display: flex; align-items: center; justify-content: space-between; height: calc(40px * var(--k)); padding: 3px 18px 0 20px; }
+.fix .fh .t { font: 400 calc(25px * var(--k))/1 var(--display); letter-spacing: .05em; color: var(--cream); }
+.fix .fh .draft { font: 700 11px/1 var(--letter); letter-spacing: .12em; padding: 4px 7px 3px; background: var(--yellow); border: 2px solid var(--ink); transform: rotate(2deg); }
+.fix .bd { padding: calc(10px * var(--k)) 20px 0; }
+.fix .lb { margin: calc(9px * var(--k)) 0 calc(3px * var(--k)); font: 400 calc(16px * var(--k))/1 var(--display); letter-spacing: .07em; color: var(--purple); }
+.fix .lb:first-child { margin-top: 0; }
+.fix .ask { margin: 0; font: 700 calc(16.5px * var(--k))/1.3 var(--letter); }
+.fix .clause { margin: 0; padding: calc(8px * var(--k)) 12px; font: 400 calc(14.5px * var(--k))/1.5 var(--body); background: var(--paper);
+  border: 2px solid var(--ink); border-radius: 3px 6px 4px 5px / 5px 3px 6px 4px; }
+.fix .msg { position: relative; padding: calc(8px * var(--k)) 12px calc(8px * var(--k)); background: #fffdf4; border: 2px solid var(--ink); border-radius: 5px 3px 6px 4px / 4px 6px 3px 5px; }
+.fix .msg p { margin: 0; font: 400 calc(15.5px * var(--k))/1.38 var(--letter); }
+.fix .row { display: flex; align-items: center; justify-content: space-between; margin-top: calc(7px * var(--k)); }
+.copy { position: relative; height: calc(36px * var(--k)); padding: 2px 16px 0; font: 400 calc(18px * var(--k))/1 var(--display); letter-spacing: .06em;
+  background: var(--yellow); border: 2.5px solid var(--ink); border-radius: 3px 5px 4px 6px; box-shadow: 3px 3px 0 var(--ink); transition: transform .1s, box-shadow .1s, background .2s; }
+.copy:hover { transform: translate(-1px, -1px) rotate(-1deg); box-shadow: 4px 4px 0 var(--ink); }
+.copy:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+.copy.done { background: var(--acid); }
+.fix .nav { display: flex; gap: 8px; }
+.fix .nav button { font: 400 calc(15px * var(--k))/1 var(--display); letter-spacing: .06em; padding: 6px 4px 4px; color: var(--purple); }
+.fix .nav button:hover { color: var(--red); }
+.fix .foot { display: flex; align-items: center; justify-content: space-between; margin-top: calc(6px * var(--k)); padding-top: calc(6px * var(--k));
+  border-top: 2px dashed rgba(22, 17, 15, .35); }
+.fix .foot .nla { font: 700 12px/1 var(--letter); letter-spacing: .14em; }
+
+/* ---------- lights on / lights off ---------- */
+#blackout { position: fixed; inset: 0; z-index: 50; background: #0d0720; pointer-events: none; opacity: 1; animation: failsafe 0s 4s forwards; }
+@keyframes failsafe { to { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { #blackout { animation-delay: 0s; } }

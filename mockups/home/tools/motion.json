@@ -1,0 +1,1 @@
+[{"wait":4000},{"eval":"document.body.classList.remove(\"zh-on\"); document.querySelector(\"[data-replay]\").click()"},{"wait":450},{"shot":"intro-045"},{"wait":500},{"shot":"intro-095"},{"hoverSel":".btn.main"},{"wait":400},{"zoom":[340,740,760,140],"scale":1.5,"shot":"hover"}]

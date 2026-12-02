@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Clausegeist · Paste your contract</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Paste a contract and Clausegeist finds the clauses that work against you.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@400;700&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=block" rel="stylesheet">
+<link rel="stylesheet" href="css/paste.css">
+</head><body>
+<header id="hdr">
+  <a class="mast" id="mast" href="index.html" aria-label="Clausegeist home"><div class="sub">PASTE YOUR CONTRACT <i>&middot;</i> NOT LEGAL ADVICE</div></a>
+</header>
+<main id="panel">
+  <div class="wrap">
+    <form id="form" class="paper" novalidate>
+      <label for="text" class="lbl">Paste the whole contract here</label>
+      <textarea id="text" name="text" spellcheck="false" placeholder="Paste a lease, a freelance agreement, a gym membership, an app's terms of service..." required></textarea>
+      <div class="meta"><span id="count">0 characters</span><button type="button" id="example" class="link">Or use an example: a gym membership</button></div>
+      <p class="err" id="err" role="alert" hidden></p>
+      <button type="submit" class="go" id="go"><span class="t">SCAN FOR GHOSTS</span></button>
+      <ul class="notes">
+        <li><b>Never stored.</b> The text is used only for this scan and is not saved anywhere.</li>
+        <li><b>English contracts</b> work best. Up to 60,000 characters.</li>
+        <li><b>Not legal advice.</b> The scan can miss things or get them wrong. Read every line yourself.</li>
+      </ul>
+    </form>
+    <aside class="side">
+      <div class="ghost" id="ghost"></div>
+      <div class="bal" id="bal"><p>Paste it in.<br>We&rsquo;ll show you<br><b>where we got caught.</b></p></div>
+      <a class="alt" href="contract.html">Or try the sample lease &#9656;</a>
+    </aside>
+  </div>
+</main>
+<svg id="frame" aria-hidden="true"></svg>
+<script src="js/core.js"></script>
+<script src="js/lib.js"></script>
+<script src="js/souls/silenced.js"></script>
+<script src="js/souls/chained.js"></script>
+<script src="js/souls/wronged-kit.js"></script>
+<script src="js/souls/fogged.js"></script>
+<script src="js/paste.js"></script>
+</body></html>

@@ -1,0 +1,23 @@
+.panel { position: absolute; left: 1000px; top: 205px; width: 370px; padding: 26px 28px 24px; z-index: 15; box-sizing: border-box;
+  background: linear-gradient(180deg, rgba(16,20,18,.9), rgba(9,10,10,.92)); border: 1px solid rgba(200,235,220,.16); border-radius: 4px;
+  box-shadow: 0 0 60px rgba(150,220,200,.07), inset 0 0 40px rgba(150,220,200,.04); color: #dfe9e2; font-family: 'IM Fell English', serif; }
+.ptag { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.gname { font-family: 'Cinzel', serif; font-weight: 700; letter-spacing: .2em; font-size: 15px; text-transform: uppercase; color: #eaf5ee;
+  text-shadow: 0 0 12px rgba(170,235,210,.5); }
+.gtype { font-style: italic; font-size: 14px; color: rgba(205,187,146,.85); }
+.sev { margin-top: 8px; font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: rgba(223,233,226,.55);
+  display: flex; align-items: center; gap: 5px; }
+.sev i { width: 7px; height: 7px; border-radius: 50%; border: 1px solid rgba(225,90,70,.7); display: inline-block; }
+.sev i.on { background: #d4523e; box-shadow: 0 0 8px rgba(212,82,62,.8); }
+.sev b { color: #e07a62; font-weight: 500; margin-left: 4px; }
+.says { margin: 18px 0 20px; font-style: italic; font-size: 27px; line-height: 1.25; color: #f1f8f3; text-shadow: 0 0 18px rgba(170,235,210,.35); }
+.lbl { font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: .22em; text-transform: uppercase; color: rgba(223,233,226,.5); margin-bottom: 8px; }
+.quote { background: #cdb68a; color: #2a1c10; padding: 12px 14px; font-size: 14.5px; line-height: 1.5; border-radius: 2px;
+  box-shadow: inset 0 0 22px rgba(80,45,15,.45); }
+.quote u { text-decoration: none; background: linear-gradient(transparent 62%, rgba(170,30,20,.28) 62%); }
+.verified { margin-top: 9px; font-size: 13px; color: #9fd4b7; font-style: italic; }
+.actions { margin-top: 22px; display: flex; align-items: center; justify-content: space-between; }
+.exo { font-family: 'Cinzel', serif; font-weight: 700; letter-spacing: .26em; font-size: 13px; text-transform: uppercase; color: #120d08;
+  padding: 12px 24px; border-radius: 999px; background: radial-gradient(ellipse at 50% 30%, #fff1c9, #e7c070 70%);
+  box-shadow: 0 0 22px rgba(255,210,120,.55), 0 0 60px rgba(255,190,90,.25); }
+.next { font-style: italic; font-size: 15px; color: rgba(223,233,226,.6); }

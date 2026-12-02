@@ -1,0 +1,11 @@
+[
+ {
+  "eval": "new Promise(r => { const t = () => (document.title.startsWith('done') || document.title.startsWith('ERR')) ? r(document.title) : setTimeout(t, 100); t(); })"
+ },
+ {
+  "eval": "JSON.stringify((window.READ || []).map(r => r.panel + ' ' + r.changed + '/' + r.total + (r.hit.length ? ' ' + r.hit.join(',') : '')))"
+ },
+ {
+  "shot": "sheet"
+ }
+]

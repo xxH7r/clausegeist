@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Wronged souls · sample sheet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@400;700&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=block" rel="stylesheet">
+<!-- One sheet for every wronged-soul sample from no. 3 on: sheet-d.html?g=drained | crushed | rewritten | taken | fogged | runout -->
+<style>
+  :root { --ink: #16110f; --cream: #fbf3dc; --paper: #f6e8c4; --violet: #3b1d63; --purple: #5a2f8c; --room: #4b2a85;
+    --yellow: #f8d33a; --red: #cf2430; --acid: #c6f04a; --zh: 'Microsoft YaHei', sans-serif; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--cream); color: var(--ink); }
+  body { width: 1600px; height: 830px; position: relative; overflow: hidden; font-family: 'Comic Neue', sans-serif; }
+  .zh { font-family: var(--zh); color: var(--purple); font-weight: 400; }
+  h1 { position: absolute; left: 34px; top: 18px; margin: 0; font: 400 64px/1 Bangers; letter-spacing: .03em; color: var(--yellow);
+    -webkit-text-stroke: 2.5px var(--ink); text-shadow: 4px 4px 0 var(--red); white-space: nowrap; }
+  .tagline { position: absolute; top: 26px; }
+  .tagline .t { display: inline-block; padding: 7px 12px 4px; background: var(--violet); color: var(--cream); font: 400 22px/1 Bangers; letter-spacing: .06em;
+    border: 2.5px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); transform: rotate(-1.5deg); }
+  .tagline .zh { margin-top: 9px; font-size: 15px; }
+  .hero { position: absolute; left: 30px; top: 112px; border: 4px solid var(--ink); box-shadow: 5px 5px 0 var(--ink); overflow: hidden; }
+  .label { position: absolute; z-index: 2; padding: 5px 10px 3px; background: var(--yellow); border: 2.5px solid var(--ink); font: 400 17px/1 Bangers; letter-spacing: .06em; }
+  .concept { position: absolute; left: 640px; top: 108px; width: 670px; }
+  .concept .trap { display: inline-block; padding: 6px 12px 3px; background: var(--red); color: var(--cream); font: 400 24px/1 Bangers; letter-spacing: .05em; border: 2.5px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); }
+  .concept .zh1 { margin-left: 12px; font-size: 15px; }
+  .concept p { margin: 9px 0 0; font: 700 17px/1.35 'Comic Neue'; }
+  .concept p .zh { display: block; font-size: 14.5px; margin-top: 2px; }
+  .pair { position: absolute; left: 1322px; top: 104px; width: 250px; height: 206px; background: #f1e3bf; border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); overflow: hidden; }
+  .pair .cap { position: absolute; left: 10px; top: 8px; font: 400 15px/1.1 Bangers; letter-spacing: .06em; }
+  .pair .cap .zh { display: block; font-size: 12px; letter-spacing: 0; margin-top: 2px; }
+  .pair .one { position: absolute; top: 42px; width: 116px; }
+  .pair .one > div:first-child { height: 120px; display: flex; align-items: flex-start; }
+  .pair .one .n { margin-top: 2px; text-align: center; font: 400 13px/1 Bangers; letter-spacing: .05em; }
+  .pair .one .n .zh { display: block; font-size: 11px; letter-spacing: 0; margin-top: 2px; }
+  .page { position: absolute; left: 640px; top: 318px; width: 680px; height: 446px; background: var(--room); border: 4px solid var(--ink); box-shadow: 5px 5px 0 var(--ink); overflow: hidden; }
+  .sheet { position: absolute; left: 26px; top: -6px; width: 680px; bottom: -6px; background: var(--cream); box-shadow: -3px 0 0 rgba(0,0,0,.25); }
+  .doc { position: absolute; left: 40px; top: 58px; width: 490px; font: 400 17px/1.64 'Libre Caslon Text', Georgia, serif; }
+  .doc p { margin: 0 0 15px; }
+  .doc p.dim { color: #3d3428; }
+  .doc b { font-weight: 700; }
+  .doc u { text-decoration: underline; text-decoration-color: #8fb52a; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  .mk { position: absolute; left: 544px; }
+  .page .label { left: 20px; top: 12px; }
+  .note { position: absolute; left: 640px; top: 774px; width: 690px; font-size: 13px; }
+  .near { position: absolute; left: 1342px; top: 318px; width: 228px; }
+  .near .box { position: relative; height: 176px; background: #f1e3bf; border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); margin-bottom: 16px; overflow: hidden; }
+  .near .box svg { position: absolute; top: 6px; }
+  .near .cap { font: 400 15px/1.1 Bangers; letter-spacing: .06em; margin-bottom: 5px; }
+  .near .cap .zh { display: block; font-size: 12px; letter-spacing: 0; margin-top: 2px; }
+  .foot { position: absolute; left: 34px; bottom: 12px; font-size: 12px; color: #6b5a3c; }
+</style>
+</head>
+<body>
+  <h1 id="title"></h1>
+  <div class="tagline" id="tag"><span class="t" id="tagT"></span><div class="zh" id="tagZ"></div></div>
+  <div class="hero" id="hero"><span class="label" style="left:14px;top:14px">LOOK <span class="zh" style="font-size:13px">形象</span></span></div>
+  <div class="concept" id="concept"></div>
+  <div class="pair">
+    <div class="cap">SIDE BY SIDE · ACTUAL SIZE <span class="zh">两只并排 · 实际大小</span></div>
+    <div class="one" style="left:6px"><div id="pA"></div><div class="n" id="pAn"></div></div>
+    <div class="one" style="left:126px"><div id="pB"></div><div class="n" id="pBn"></div></div>
+  </div>
+  <div class="page">
+    <div class="sheet"><div class="doc" id="doc"></div><div class="mk" id="mk"></div></div>
+    <span class="label">ON THE PAGE · ACTUAL SIZE <span class="zh" style="font-size:13px">开灯页上 · 实际大小</span></span>
+  </div>
+  <div class="note"><span class="zh" id="note"></span></div>
+  <div class="near">
+    <div class="cap">AT REST · ZOOMED <span class="zh">平时（放大看）</span></div><div class="box" id="nRest"></div>
+    <div class="cap">EXORCISED · ZOOMED <span class="zh" id="freeZh"></span></div><div class="box" id="nFree"></div>
+  </div>
+  <div class="foot">Not legal advice · sample lease written for this demo · art drawn in code (SVG) &nbsp;·&nbsp; <span class="zh" style="font-size:12px;color:#6b5a3c">不是法律意见 · 样例租约 · 图全部用代码画</span></div>
+
+<script src="silenced.js"></script>
+<script src="chained.js"></script>
+<script src="wronged-kit.js"></script>
+<script src="drained.js"></script>
+<script src="crushed.js"></script>
+<script src="rewritten.js"></script>
+<script src="taken.js"></script>
+<script src="fogged.js"></script>
+<script src="runout.js"></script>
+<script>
+  const key = (/[?&]g=(\w+)/.exec(location.search) || [])[1] || 'drained';
+  const G = WRONGED[key], M = G.mod();
+  const $ = id => document.getElementById(id);
+  const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  document.title = 'Wronged souls · sample ' + G.sample + ' · ' + G.title;
+  $('title').textContent = G.title;
+  $('tagT').textContent = 'WRONGED SOULS · SAMPLE ' + G.sample;
+  $('tagZ').textContent = '冤魂方向 · 小样 ' + G.sample + '：' + G.zh;
+  $('concept').innerHTML = `<span class="trap">${G.trap}</span><span class="zh zh1">${G.trapZh}</span>` +
+    G.lines.map(([en, zh]) => `<p>${esc(en)}<span class="zh">${zh}</span></p>`).join('');
+  $('doc').innerHTML = G.clauses.map(c => c.mark
+    ? `<p id="cm"><b>${c.lab || (c.n + '. ' + c.h + '.')}</b> ${c.pre ? esc(c.pre) : ''}<u>${esc(c.u)}</u></p>`
+    : `<p class="dim"><b>${c.n}. ${c.h}.</b> ${esc(c.t)}</p>`).join('');
+  $('note').textContent = G.note;
+  $('freeZh').textContent = G.freeZh;
+  $('hero').insertAdjacentHTML('beforeend', M.hero({ w: 560, h: 669 }));
+  $('mk').innerHTML = M.portrait({ id: 'm1' });
+  const place = () => { $('mk').style.top = ($('cm').offsetTop + 58 - 2) + 'px'; };
+  place();
+  // the zoomed boxes: as large as fits in the box
+  const zoom = (host, state, idp) => {
+    const vb = state === 'free' ? (M.vbHFree || 102) : (M.vbH || 102), w = Math.min(180, Math.floor(158 * 116 / vb));
+    $(host).insertAdjacentHTML('afterbegin', M.portrait({ id: idp, state, w }));
+    $(host).querySelector('svg').style.left = ((222 - w) / 2) + 'px';
+  };
+  zoom('nRest', 'rest', 'm2'); zoom('nFree', 'free', 'm3');
+  // side by side with an earlier sample, both at actual size
+  const OLD = {
+    silenced: { svg: id => Silenced.portrait({ id }), n: '§9 THE SILENCED', zh: '被封口的人' },
+    chained: { svg: id => Chained.portrait({ id }), n: '§2 THE CHAINED', zh: '被锁住的人' }
+  };
+  Object.keys(WRONGED).forEach(k => { const g = WRONGED[k]; OLD[k] = { svg: id => g.mod().portrait({ id }), n: (g.tag || '§' + g.clauses.find(c => c.mark).n) + ' ' + g.title, zh: g.zh }; });
+  const A = OLD[G.pair], B = OLD[key];
+  $('pA').innerHTML = A.svg('pa'); $('pAn').innerHTML = `${A.n} <span class="zh">${A.zh}</span>`;
+  $('pB').innerHTML = B.svg('pb'); $('pBn').innerHTML = `${B.n} <span class="zh">${B.zh}</span>`;
+  document.fonts.ready.then(() => {
+    place();
+    $('tag').style.left = ($('title').getBoundingClientRect().right + 46) + 'px';
+    document.title = 'done';
+  });
+</script>
+</body>
+</html>

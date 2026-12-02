@@ -1,0 +1,11 @@
+[
+  { "wait": 2200 },
+  { "moveEval": "__dark.where('4').quote" },
+  { "wait": 1700, "shot": "c4" },
+  { "moveEval": "(p => [p[0], p[1] + 2])(__dark.where('4').quote)" },
+  { "eval": "(() => { const r = __dark.where('4').quote; window.__h = r; return r; })()" },
+  { "moveEval": "window.__h" },
+  { "eval": "new Promise(r => { const ev = o => document.getElementById('stage').dispatchEvent(new MouseEvent(o, { clientX: __h[0], clientY: __h[1], bubbles: true, button: 0 })); ev('mousedown'); setTimeout(() => { window.dispatchEvent(new MouseEvent('mouseup')); r('held'); }, 1300); })" },
+  { "wait": 1500, "shot": "fix" },
+  { "eval": "JSON.stringify({ W: innerWidth, H: innerHeight, dpr: devicePixelRatio, fix: (() => { const r = document.getElementById('fix').getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom].map(Math.round); })(), stage: (() => { const r = document.getElementById('stage').getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom].map(Math.round); })(), mast: (() => { const r = document.getElementById('mast').getBoundingClientRect(); return [r.left, r.right].map(Math.round); })(), count: (() => { const r = document.getElementById('count').getBoundingClientRect(); return [r.left, r.right].map(Math.round); })() })" }
+]

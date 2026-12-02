@@ -1,0 +1,7 @@
+# Upload only what the live site needs.
+/*
+!site
+!api
+!package.json
+!package-lock.json
+!vercel.json
