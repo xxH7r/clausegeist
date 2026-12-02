@@ -12,6 +12,7 @@ EARS style: WHEN / WHILE / IF ... THE SYSTEM SHALL ...
 - R2.1 WHEN the user chooses "Use your own contract" THE SYSTEM SHALL offer a text box for pasting the whole contract, and an example contract that fills the box.
 - R2.2 IF the text is shorter than 80 characters, longer than 60,000 characters, or has fewer than two paragraphs THEN THE SYSTEM SHALL say why and not start a scan.
 - R2.3 THE SYSTEM SHALL say on the page that the text is used only for the scan and is never stored, and keep it only in the browser tab (sessionStorage) and in the one scan request.
+- R2.4 WHEN the pasted text was copied out of a PDF (a line break at the end of every printed line) THE SYSTEM SHALL join the lines back into the contract's paragraphs and drop bare page numbers, so the contract reads normally and quotes that cross a line break still match. The page SHALL say how to paste from a PDF or Word file.
 
 ## R3. Scan
 - R3.1 WHEN the contract page opens THE SYSTEM SHALL show the whole contract as readable text and play the scan (a line sweeping the page) until the result is ready; for the sample lease the result is precomputed.

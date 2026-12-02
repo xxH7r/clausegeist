@@ -24,7 +24,12 @@ tests/core.test.js node:test + fast-check property tests for core.js
 
 ## Data flow
 1. Blocks: `CG.splitBlocks(text)` splits on blank lines (or single line breaks when a paste has almost none) and collapses
-   whitespace. The page and the API call the same function on the same text, so block numbers agree.
+   whitespace. Text copied out of a PDF (a break at the end of every printed line) is recognised by its line widths
+   (90th-percentile width <= 130 characters, at least 40% of lines near it, at least 35% ending mid-sentence); its lines
+   are joined back into paragraphs, breaking at numbered clauses and bullets, after short lines, after headings in
+   capitals, and after a finished sentence that opens a section or stops short of the width; bare page numbers are
+   dropped. The page and the API call the same function on the same text, so block numbers agree. A pasted clause that
+   starts with its own number ("2. Term", "Section 4") is labelled with that number (§2), otherwise by position (¶5).
 2. The API numbers the blocks `[1] ... [n]` for the model and asks for JSON that follows a response schema
    (kind, ghosts[block, trap, level, quote, keys, says, ask, clause | steps]).
 3. `CG.verifyScan(raw, blocks)` keeps a ghost only if:
@@ -70,7 +75,11 @@ more than 90 px from its top closes it. From 1000 px up, the paper and card colu
 ## Testing
 - Property-based (fast-check): exact quotes are found; punctuation/whitespace noise still finds the same span; one changed
   letter or digit is rejected; verifyScan never keeps an invented or overlapping quote; the index formula is bounded and
-  monotonic; splitting is stable.
+  monotonic; splitting is stable; the three test contracts hard-wrapped at any width from 55 to 110 characters, with or
+  without blank lines, CRLF and page numbers inserted anywhere, split back into exactly the original paragraphs, and one
+  paragraph per line is never joined.
+- Real PDFs: tmp-only check that prints each test contract to PDF with headless Chrome (two page layouts), reads the text
+  back with pdf.js the way a viewer copies it, and compares the split (all six match).
 - The sample lease's precomputed scan runs through the same verifier in the tests, and must show all eight species.
 - UI: scripts/cdp.mjs drives headless Chrome with JSON step files (tests/ui/*.json) at 1440x900 and 390x844 and captures
   console errors.

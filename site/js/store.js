@@ -36,7 +36,14 @@ window.HC = (() => {
   // ---------- ghosts ----------
   const ghosts = [];
   let kind = 'negotiable';
-  const label = g => doc.sample ? '\u00a7' + doc.blocks[g.b].n : '\u00b6' + (g.b + 1);
+  // the section: the sample's own numbers; a pasted contract's clause number when the paragraph starts with one
+  // ("2. Term", "Section 4", "§ 7.1"), otherwise the paragraph's position
+  const NUM = /^(?:(?:section|article|clause)\s+(\d{1,3}(?:\.\d{1,3})*)|\u00a7\s?(\d{1,3}(?:\.\d{1,3})*)|(\d{1,3}(?:\.\d{1,3})*)[.)]\s)/i;
+  const label = g => {
+    if (doc.sample) return '\u00a7' + doc.blocks[g.b].n;
+    const m = NUM.exec(doc.blocks[g.b].t || '');
+    return m ? '\u00a7' + (m[1] || m[2] || m[3]) : '\u00b6' + (g.b + 1);
+  };
   function take(v) {
     kind = v.kind === 'standard' ? 'standard' : 'negotiable';
     ghosts.length = 0;

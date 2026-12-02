@@ -17,14 +17,53 @@
   const MAX_CHARS = 60000, MAX_GHOSTS = 14, MIN_QUOTE = 12;
 
   // ---------- blocks ----------
-  // Paragraphs split on blank lines. A text with almost no blank lines (pasted from a PDF or a web page that uses single
-  // line breaks) is split on single line breaks instead. Whitespace inside a block is collapsed so the page and the API
-  // see exactly the same characters.
+  // Paragraphs split on blank lines. A text with almost no blank lines (pasted from a web page or Word, one paragraph per
+  // line) is split on single line breaks instead. Text copied out of a PDF is different: it has a line break at the end of
+  // every printed line. Such text is recognised by its lines (most about the same width, most ending mid-sentence) and
+  // the lines are joined back into paragraphs; bare page numbers are dropped. Whitespace inside a block is collapsed so
+  // the page and the API see exactly the same characters.
+  const PAGE_NO = /^(?:page\s+)?\d{1,3}(?:\s*(?:of|\/)\s*\d{1,3})?$|^[-\u2013\u2014]\s*\d{1,3}\s*[-\u2013\u2014]$/i;
+  const OPEN_END = /[^.!?:;)\]"'\u201d\u2019]$/; // a line that stops mid-sentence
+  // numbered clauses and bullets; a number or letter in brackets only counts after a finished sentence, since contracts
+  // also write "seven (7) days" and "under (a) above"
+  const CLAUSE_START = /^(?:\d{1,3}(?:\.\d{1,3})*[.)]\s|\d{1,3}(?:\.\d{1,3})+\s|[ivx]{1,5}\.\s|\u00a7\s?\d|[\u2022\u00b7\u25aa\u25e6*\-\u2013]\s|WHEREAS\b|NOW,? THEREFORE\b|IN WITNESS WHEREOF\b)/i;
+  const HEADING_START = /^(?:\(\d{1,3}\)\s|\([a-z]\)\s|\([ivx]{1,5}\)\s|(?:section|article|clause|schedule|exhibit|appendix|part)\s+[\divx])/i;
+  const isCaps = s => { const x = s.replace(/\([^)]*\)/g, ''); return (x.match(/\p{L}/gu) || []).length >= 4 && !/\p{Ll}/u.test(x); };
+  const tidy = s => s.replace(/\s+/g, ' ').trim();
+  function wrapWidth(lines) {
+    // the printed line width when the text looks hard-wrapped, else 0
+    const ls = lines.filter(l => l && !PAGE_NO.test(l));
+    if (ls.length < 6) return 0;
+    const lens = ls.map(l => l.length).sort((a, b) => a - b), W = lens[Math.floor(0.9 * (lens.length - 1))];
+    if (W > 130) return 0;
+    const near = ls.filter(l => l.length >= 0.7 * W).length / ls.length, open = ls.filter(l => OPEN_END.test(l)).length / ls.length;
+    return near >= 0.4 && open >= 0.35 ? W : 0;
+  }
+  function unwrap(t, W) {
+    const out = [];
+    for (const part of t.split(/\n\s*\n+/)) {
+      let cur = '', prev = '';
+      for (const line of part.split('\n').map(tidy).filter(l => l && !PAGE_NO.test(l))) {
+        // a new paragraph starts at a numbered clause or bullet, after a short line, after a heading in capitals, or after a
+        // finished sentence when this line opens a section or the last line stopped well short of the page width
+        const brk = prev && (CLAUSE_START.test(line) || prev.length < 0.55 * W || (isCaps(prev) && !isCaps(line)) ||
+          (!OPEN_END.test(prev) && (HEADING_START.test(line) || prev.length < 0.7 * W)));
+        if (!cur) cur = line;
+        else if (brk) { out.push(cur); cur = line; }
+        else cur = /[A-Za-z]-$/.test(cur) && /^[a-z]/.test(line) ? cur + line : cur + ' ' + line; // re-join a hyphenated word
+        prev = line;
+      }
+      if (cur) out.push(cur);
+    }
+    return out;
+  }
   function splitBlocks(text) {
     const t = String(text == null ? '' : text).replace(/\r\n?/g, '\n').replace(/[\u00a0\u2007\u202f]/g, ' ').replace(/\t/g, ' ');
+    const W = wrapWidth(t.split('\n').map(tidy));
+    if (W) return unwrap(t, W);
     let parts = t.split(/\n\s*\n+/);
     if (parts.length < 3 && t.split('\n').length > 6) parts = t.split('\n');
-    return parts.map(p => p.replace(/\s+/g, ' ').trim()).filter(p => p.length > 0);
+    return parts.map(tidy).filter(p => p.length > 0);
   }
 
   // ---------- quote matching ----------

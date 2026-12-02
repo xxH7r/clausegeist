@@ -110,3 +110,29 @@ test('splitBlocks: the page and the API split a contract the same way', () => {
     assert.deepEqual(CG.splitBlocks(bs.join('\n\n')), bs); // splitting what the page shows gives the same blocks
   }), { numRuns: 200 });
 });
+
+// Text copied out of a PDF has a line break at the end of every printed line, and page numbers between the lines.
+// Joining the lines back must give the same paragraphs as the original text, whatever the line width and page breaks.
+const fs = require('node:fs'), path = require('node:path');
+const FIXTURES = ['gym.txt', 'freelance.txt', 'app-terms.txt'].map(f => fs.readFileSync(path.join(__dirname, 'fixtures', f), 'utf8'));
+function hardWrap(par, width) {
+  const lines = []; let cur = '';
+  for (const w of par.split(' ')) { if (cur && (cur + ' ' + w).length > width) { lines.push(cur); cur = w; } else cur = cur ? cur + ' ' + w : w; }
+  if (cur) lines.push(cur);
+  return lines;
+}
+test('splitBlocks: a contract copied out of a PDF (a break on every line, page numbers) gives the original paragraphs', () => {
+  const pageNo = fc.oneof(fc.integer({ min: 1, max: 40 }).map(String), fc.integer({ min: 1, max: 9 }).map(n => `Page ${n} of 9`), fc.integer({ min: 1, max: 9 }).map(n => `- ${n} -`));
+  fc.assert(fc.property(fc.nat(FIXTURES.length - 1), fc.integer({ min: 55, max: 110 }), fc.boolean(), fc.array(fc.tuple(fc.nat(), pageNo), { maxLength: 4 }), fc.boolean(),
+    (fi, width, blankLines, pages, crlf) => {
+      const want = CG.splitBlocks(FIXTURES[fi]);
+      const pars = want.map(p => hardWrap(p, width));
+      let lines = blankLines ? pars.flatMap((ls, i) => (i ? [''] : []).concat(ls)) : pars.flat();
+      for (const [at, label] of pages) { const k = 1 + (at % (lines.length - 1)); lines = lines.slice(0, k).concat([label], lines.slice(k)); }
+      const got = CG.splitBlocks(lines.join(crlf ? '\r\n' : '\n'));
+      assert.deepEqual(got, want);
+    }), { numRuns: 400 });
+});
+test('splitBlocks: one paragraph per line (Word, web pages) is not joined', () => {
+  for (const t of FIXTURES) assert.deepEqual(CG.splitBlocks(t.replace(/\n\s*\n/g, '\n')), CG.splitBlocks(t));
+});
