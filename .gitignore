@@ -28,3 +28,10 @@ docs/fixes-review-zh.md
 docs/_check-fixes-zh.cjs
 submission/
 
+
+# demo-video working files (audio takes, voice tests, renders)
+mockups/video/music/
+mockups/video/voice/
+mockups/video/out/
+mockups/video/render/
+mockups/video/sfx/

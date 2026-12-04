@@ -61,6 +61,15 @@ Official category brief: "Build any app but show us a haunting user interface th
 - Two ways in on the paper: "Try the sample lease" and "Use your own contract", with "Paste your contract · used only for the scan, never stored".
 - Phones held upright: the cover is cropped to its middle at the top; caption, buttons and disclaimer follow at a readable size.
 
+## Demo video
+- About 90 seconds (final cut 87 s), 16:9, English, for YouTube. It is a promo, not a tutorial: it has to sell the idea and stick. Tight pacing: each shot is only a little longer than its narration line.
+- Style: a 1950s drive-in horror-movie trailer. Black letterbox bars; huge yellow block titles with stacked red 3D shadows hit the camera one line at a time ("YOU SIGN CONTRACTS ALL THE TIME.", "SEE!"); a deep, dramatic trailer narrator; the real site appears as a tilted screen glowing in the dark, cut fast; the end card is a marquee sign ringed with bulbs ("NOW HAUNTING").
+- The demo section (big "SEE!" title beside the real contract page) is the model for the rest.
+- Narration is generated with ElevenLabs; English subtitles sit in the bottom letterbox bar.
+- Open with the problem, not the name: everyday contracts get signed, the fine print scrolls past, three real clauses from the sample lease are stamped (NON-REFUNDABLE!, ANOTHER YEAR!, CLAIM WAIVED!), "You never noticed", and only then the CLAUSEGEIST title.
+- Subtitles follow the narration word by word (timestamps from the voice generation). Music is instrumental, generated, and ducked under the voice.
+- Also tried and not chosen (2026-12-03): comic panels coming alive, and a clean product-launch look (weakest haunted feel).
+
 ## Long contracts (planned)
 - Design carries the first experience and the most dangerous few ghosts; usefulness carries all of them: a "haunted map" strip of the whole contract with every ghost's position and species, a "next ghost" guide ordered by danger, filtering by species. The contract stays real HTML text.
 
